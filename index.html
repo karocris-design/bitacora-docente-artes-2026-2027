@@ -89,6 +89,12 @@
           <button id="btnClearForm" type="button" class="text-xs text-slate-500 hover:text-slate-700 font-medium">Limpiar</button>
         </div>
 
+        <!-- Quick fill for normal / incident-free class -->
+        <button id="btnQuickNoIssues" type="button" class="w-full mb-4 py-2 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold flex items-center justify-center gap-2 transition">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600"></i>
+          Sesión normal sin incidencias (llenar rápido)
+        </button>
+
         <form id="recordForm" class="space-y-4">
           <!-- Group (if Todos is selected, allow picking) & Date -->
           <div class="grid grid-cols-2 gap-3">
@@ -282,20 +288,29 @@
 
     const CATALOGS = {
       tipos: [
-        { label: 'Avance de clase', bg: 'bg-slate-100', text: 'text-slate-800', border: 'border-slate-300', activeBg: 'bg-slate-800 text-white border-slate-800', badge: 'bg-slate-100 text-slate-800 border-slate-300' },
-        { label: 'Incidencia académica', bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-200', activeBg: 'bg-amber-500 text-white border-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
-        { label: 'Incidencia conductual', bg: 'bg-rose-50', text: 'text-rose-800', border: 'border-rose-200', activeBg: 'bg-rose-600 text-white border-rose-600', badge: 'bg-rose-50 text-rose-800 border-rose-200' },
-        { label: 'Reconocimiento', bg: 'bg-emerald-50', text: 'text-emerald-800', border: 'border-emerald-200', activeBg: 'bg-emerald-600 text-white border-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-        { label: 'Acuerdo con tutor', bg: 'bg-blue-50', text: 'text-blue-800', border: 'border-blue-200', activeBg: 'bg-blue-600 text-white border-blue-600', badge: 'bg-blue-50 text-blue-800 border-blue-200' }
+        { label: 'Sesión sin incidencias', defaultStatus: 'Resuelto', bg: 'bg-teal-50', text: 'text-teal-800', border: 'border-teal-200', activeBg: 'bg-teal-600 text-white border-teal-600', badge: 'bg-teal-50 text-teal-800 border-teal-200' },
+        { label: 'Avance de clase', defaultStatus: 'Resuelto', bg: 'bg-slate-100', text: 'text-slate-800', border: 'border-slate-300', activeBg: 'bg-slate-800 text-white border-slate-800', badge: 'bg-slate-100 text-slate-800 border-slate-300' },
+        { label: 'Reconocimiento', defaultStatus: 'Resuelto', bg: 'bg-emerald-50', text: 'text-emerald-800', border: 'border-emerald-200', activeBg: 'bg-emerald-600 text-white border-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+        { label: 'Incidencia académica', defaultStatus: 'Pendiente', bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-200', activeBg: 'bg-amber-500 text-white border-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+        { label: 'Incidencia conductual', defaultStatus: 'Pendiente', bg: 'bg-rose-50', text: 'text-rose-800', border: 'border-rose-200', activeBg: 'bg-rose-600 text-white border-rose-600', badge: 'bg-rose-50 text-rose-800 border-rose-200' },
+        { label: 'Acuerdo con tutor', defaultStatus: 'Pendiente', bg: 'bg-blue-50', text: 'text-blue-800', border: 'border-blue-200', activeBg: 'bg-blue-600 text-white border-blue-600', badge: 'bg-blue-50 text-blue-800 border-blue-200' }
       ],
       situaciones: [
-        'Falta de material de Artes',
-        'No trabajó en sesión',
-        'Conducta disruptiva / Indisciplina',
-        'Inasistencia sin justificar',
-        'Entrega destacada / Participación'
+        { label: 'Trabajo regular / Sin incidencias', positive: true },
+        { label: 'Actividad de neuroplasticidad / Gimnasia cerebral', positive: true },
+        { label: 'Práctica creativa / Proyecto artístico en curso', positive: true },
+        { label: 'Trabajo colaborativo / Buen clima de aula', positive: true },
+        { label: 'Entrega destacada / Participación', positive: true },
+        { label: 'Falta de material de Artes', positive: false },
+        { label: 'No trabajó en sesión', positive: false },
+        { label: 'Conducta disruptiva / Indisciplina', positive: false },
+        { label: 'Inasistencia sin justificar', positive: false }
       ],
       acciones: [
+        'Sin acción requerida / Continuar planeación',
+        'Felicitación verbal / Refuerzo positivo',
+        'Registro de evidencia / Portafolio de Artes',
+        'Seguimiento al proyecto en próxima sesión',
         'Llamada de atención verbal',
         'Recado en libreta / Agenda',
         'Ajuste razonable (BAP)',
@@ -553,6 +568,13 @@ function doPost(e) {
       tipoContainer.querySelectorAll('.tipo-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.selectedTipo = btn.dataset.tipo;
+          const meta = CATALOGS.tipos.find(t => t.label === state.selectedTipo);
+          if (meta && meta.defaultStatus) {
+            state.selectedStatus = meta.defaultStatus;
+          }
+          if (state.selectedTipo === 'Sesión sin incidencias') {
+            document.getElementById('inputAction').value = 'Sin acción requerida / Continuar planeación';
+          }
           renderFormControls();
         });
       });
@@ -576,11 +598,16 @@ function doPost(e) {
 
     function renderStaticCatalogs() {
       const sitChips = document.getElementById('situationChips');
-      sitChips.innerHTML = CATALOGS.situaciones.map(s => `
-        <button type="button" class="sit-chip px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#1e3a5f] border border-slate-200 transition" data-val="${s}">
-          ${s}
-        </button>
-      `).join('');
+      sitChips.innerHTML = CATALOGS.situaciones.map(s => {
+        const style = s.positive
+          ? 'bg-teal-50 hover:bg-teal-100 text-teal-800 border-teal-200'
+          : 'bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-900 border-slate-200';
+        return `
+          <button type="button" class="sit-chip px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${style}" data-val="${s.label}">
+            ${s.label}
+          </button>
+        `;
+      }).join('');
       sitChips.querySelectorAll('.sit-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           document.getElementById('inputSituation').value = btn.dataset.val;
@@ -787,6 +814,19 @@ function doPost(e) {
       const inp = document.getElementById('inputStudent');
       inp.value = 'Todo el grupo';
       inp.focus();
+    });
+
+    document.getElementById('btnQuickNoIssues').addEventListener('click', () => {
+      document.getElementById('inputDate').value = todayISO();
+      document.getElementById('inputStudent').value = 'Todo el grupo';
+      state.selectedTipo = 'Sesión sin incidencias';
+      state.selectedStatus = 'Resuelto';
+      document.getElementById('inputSituation').value = 'Trabajo regular / Sin incidencias';
+      document.getElementById('inputAction').value = 'Sin acción requerida / Continuar planeación';
+      renderFormControls();
+      const desc = document.getElementById('inputDesc');
+      desc.focus();
+      showToast('Prellenado: Sesión sin incidencias (agrega una nota opcional o pulsa Guardar)');
     });
 
     document.getElementById('btnClearForm').addEventListener('click', () => {
