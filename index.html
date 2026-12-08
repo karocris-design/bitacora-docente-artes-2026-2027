@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bitácora Artes" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <title>Bitácora Docente · Artes Visuales 2026-2027</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-[#1e3a5f] text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <i data-lucide="palette" class="w-5 h-5 text-amber-300"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">Bitácora Docente · Artes Visuales</h1>
+          <p class="text-xs text-slate-200">Ciclo 2026–2027 · Grupos 1° A–F y 2° A–D</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30">
+          <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+          Modo local
+        </span>
+        <button id="btnSyncNow" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          Sincronizar
+        </button>
+        <button id="btnOpenSyncModal" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold shadow-sm transition">
+          <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+          Conectar Sheets
+        </button>
+      </div>
+    </div>
+
+    <!-- Group Selector Bar -->
+    <div class="bg-[#162d4a] border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="groupTabs">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
+
+    <!-- KPI Summary Row -->
+    <section class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="kpiRow">
+      <!-- Populated by JS -->
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left Column: Quick Capture Form -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-blue-50 text-[#1e3a5f] flex items-center justify-center">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">Nuevo registro rápido</h2>
+              <p class="text-xs text-slate-500">Grupo destino: <strong id="formGroupLabel" class="text-[#1e3a5f]">1° A</strong></p>
+            </div>
+          </div>
+          <button id="btnClearForm" type="button" class="text-xs text-slate-500 hover:text-slate-700 font-medium">Limpiar</button>
+        </div>
+
+        <form id="recordForm" class="space-y-4">
+          <!-- Group (if Todos is selected, allow picking) & Date -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="inputGroup" class="block text-xs font-semibold text-slate-700 mb-1">Grupo</label>
+              <select id="inputGroup" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"></select>
+            </div>
+            <div>
+              <label for="inputDate" class="block text-xs font-semibold text-slate-700 mb-1">Fecha</label>
+              <input id="inputDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
+            </div>
+          </div>
+
+          <!-- Student + Todo el grupo toggle -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="inputStudent" class="block text-xs font-semibold text-slate-700">Alumno</label>
+              <button id="btnWholeGroup" type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-[#1e3a5f] border border-slate-200 transition">
+                <i data-lucide="users" class="w-3 h-3"></i>
+                Todo el grupo
+              </button>
+            </div>
+            <input id="inputStudent" type="text" placeholder="Nombre del alumno o pulsa 'Todo el grupo'" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
+          </div>
+
+          <!-- Tipo de Registro (Visual Color Pills) -->
+          <div>
+            <span class="block text-xs font-semibold text-slate-700 mb-1.5">Tipo de Registro</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="tipoButtons">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Situación / Tema (PDA) -->
+          <div>
+            <label for="inputSituation" class="block text-xs font-semibold text-slate-700 mb-1">Situación / Tema (PDA)</label>
+            <div class="flex flex-wrap gap-1.5 mb-2" id="situationChips">
+              <!-- Populated by JS -->
+            </div>
+            <input id="inputSituation" type="text" placeholder="Elige una opción arriba o escribe el PDA / tema..." required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
+          </div>
+
+          <!-- Descripción breve -->
+          <div>
+            <label for="inputDesc" class="block text-xs font-semibold text-slate-700 mb-1">Descripción breve</label>
+            <textarea id="inputDesc" rows="2" placeholder="¿Qué ocurrió en clase o qué acuerdo se tomó?" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] resize-none"></textarea>
+          </div>
+
+          <!-- Acción / Acuerdo -->
+          <div>
+            <label for="inputAction" class="block text-xs font-semibold text-slate-700 mb-1">Acción / Acuerdo</label>
+            <select id="inputAction" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <!-- Estatus -->
+          <div>
+            <span class="block text-xs font-semibold text-slate-700 mb-1.5">Estatus</span>
+            <div class="grid grid-cols-3 gap-2" id="statusButtons">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <button id="btnSubmit" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#1e3a5f] hover:bg-[#162d4a] text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            Guardar registro
+          </button>
+        </form>
+      </section>
+
+      <!-- Right Column: History & Filters -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="clipboard-list" class="w-4 h-4 text-[#1e3a5f]"></i>
+              Registros de <span id="listTitleGroup" class="text-[#1e3a5f]">1° A</span>
+            </h2>
+            <div class="relative flex-1 sm:max-w-xs">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="searchInput" type="text" placeholder="Buscar alumno, tema o nota..." class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filterTipo" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
+              <option value="ALL">Todos los tipos</option>
+            </select>
+            <div class="flex items-center gap-1 flex-wrap" id="filterStatusPills">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Records List -->
+        <div id="recordsList" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Sync / Google Apps Script Modal -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-5 py-4 bg-[#1e3a5f] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="cloud" class="w-5 h-5 text-emerald-300"></i>
+          <h3 class="font-bold text-base">Sincronizar Mac y iPhone con Google Sheets</h3>
+        </div>
+        <button id="btnCloseSyncModal" type="button" class="p-1 rounded-lg hover:bg-white/15 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 space-y-1.5">
+          <p class="font-bold">Pasos para conectar con tu hoja «Bitácora Docente Artes 2026-2027»:</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>Abre tu hoja <a href="https://docs.google.com/spreadsheets/d/1GOzhF-KWVq_yf4d3lPxvrpgYsnanxUMvf_pIDQN3usg/edit" target="_blank" rel="noopener noreferrer" class="underline font-bold hover:text-blue-700">Bitácora Docente Artes 2026-2027</a> en Google Sheets y ve a <strong>Extensiones → Apps Script</strong>.</li>
+            <li>Borra el código que aparece, pega el script de abajo y guarda (Cmd + S).</li>
+            <li>Haz clic en <strong>Implementar → Nueva implementación → Aplicación web</strong> (Ejecutar como: <em>Yo</em> · Quién tiene acceso: <em>Cualquier usuario</em>).</li>
+            <li>Copia la URL de la aplicación web y pégala aquí abajo.</li>
+          </ol>
+        </div>
+
+        <div>
+          <label for="inputScriptUrl" class="block text-xs font-bold text-slate-800 mb-1">URL de tu Aplicación Web (Google Apps Script)</label>
+          <div class="flex gap-2">
+            <input id="inputScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
+            <button id="btnSaveScriptUrl" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0">
+              Conectar
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+            <p class="text-[11px] text-slate-500">La URL se guarda localmente en este dispositivo.</p>
+            <div class="flex items-center gap-3">
+              <button id="btnCopyShareLink" type="button" class="hidden inline-flex items-center gap-1 text-[11px] text-[#1e3a5f] hover:underline font-semibold">
+                <i data-lucide="share-2" class="w-3 h-3"></i>
+                Copiar enlace para iPhone / Mac
+              </button>
+              <button id="btnDisconnectUrl" type="button" class="text-[11px] text-rose-600 hover:underline font-medium hidden">Desconectar</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-800">Código para pegar en Apps Script (Code.gs)</span>
+            <button id="btnCopyCode" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Copiar código
+            </button>
+          </div>
+          <pre id="appsScriptCode" class="bg-slate-900 text-slate-100 rounded-xl p-3 text-[11px] leading-relaxed overflow-x-auto max-h-52 font-mono"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center gap-3 text-rose-600">
+        <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm">¿Eliminar este registro?</h3>
+          <p class="text-xs text-slate-500">Se eliminará de la vista local y de Google Sheets si está conectado.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="btnCancelDelete" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancelar</button>
+        <button id="btnConfirmDelete" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const GROUPS = ['1° A', '1° B', '1° C', '1° D', '1° E', '1° F', '2° A', '2° B', '2° C', '2° D'];
+
+    const CATALOGS = {
+      tipos: [
+        { label: 'Avance de clase', bg: 'bg-slate-100', text: 'text-slate-800', border: 'border-slate-300', activeBg: 'bg-slate-800 text-white border-slate-800', badge: 'bg-slate-100 text-slate-800 border-slate-300' },
+        { label: 'Incidencia académica', bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-200', activeBg: 'bg-amber-500 text-white border-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+        { label: 'Incidencia conductual', bg: 'bg-rose-50', text: 'text-rose-800', border: 'border-rose-200', activeBg: 'bg-rose-600 text-white border-rose-600', badge: 'bg-rose-50 text-rose-800 border-rose-200' },
+        { label: 'Reconocimiento', bg: 'bg-emerald-50', text: 'text-emerald-800', border: 'border-emerald-200', activeBg: 'bg-emerald-600 text-white border-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+        { label: 'Acuerdo con tutor', bg: 'bg-blue-50', text: 'text-blue-800', border: 'border-blue-200', activeBg: 'bg-blue-600 text-white border-blue-600', badge: 'bg-blue-50 text-blue-800 border-blue-200' }
+      ],
+      situaciones: [
+        'Falta de material de Artes',
+        'No trabajó en sesión',
+        'Conducta disruptiva / Indisciplina',
+        'Inasistencia sin justificar',
+        'Entrega destacada / Participación'
+      ],
+      acciones: [
+        'Llamada de atención verbal',
+        'Recado en libreta / Agenda',
+        'Ajuste razonable (BAP)',
+        'Canalización a Prefectura / T. Social',
+        'Citatorio / Acuerdo con tutor'
+      ],
+      estatus: [
+        { label: 'Pendiente', active: 'bg-rose-600 text-white border-rose-600', badge: 'bg-rose-50 text-rose-800 border-rose-200' },
+        { label: 'En seguimiento', active: 'bg-amber-500 text-white border-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+        { label: 'Resuelto', active: 'bg-emerald-600 text-white border-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
+      ]
+    };
+
+    const APPS_SCRIPT_CODE = `const GROUPS = ['1° A','1° B','1° C','1° D','1° E','1° F','2° A','2° B','2° C','2° D'];
+
+function doGet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const records = [];
+  GROUPS.forEach(group => {
+    const sh = ss.getSheetByName(group);
+    if (!sh) return;
+    const lastRow = sh.getLastRow();
+    if (lastRow < 6) return;
+    const values = sh.getRange(6, 1, lastRow - 5, 7).getValues();
+    values.forEach((row, idx) => {
+      if (!row[0] && !row[1] && !row[2]) return;
+      const fecha = row[0] instanceof Date
+        ? Utilities.formatDate(row[0], ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd')
+        : String(row[0] || '');
+      records.push({
+        id: group + '_r' + (idx + 6),
+        rowNumber: idx + 6,
+        group: group,
+        fecha: fecha,
+        alumno: String(row[1] || ''),
+        tipo: String(row[2] || ''),
+        situacion: String(row[3] || ''),
+        descripcion: String(row[4] || ''),
+        accion: String(row[5] || ''),
+        estatus: String(row[6] || 'Pendiente')
+      });
+    });
+  });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, records }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(data.group);
+  if (!sh) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Grupo no encontrado' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  if (data.action === 'updateStatus' && data.rowNumber) {
+    sh.getRange(data.rowNumber, 7).setValue(data.estatus);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  if (data.action === 'delete' && data.rowNumber && data.rowNumber >= 6) {
+    sh.deleteRow(data.rowNumber);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  const nextRow = Math.max(sh.getLastRow() + 1, 6);
+  sh.getRange(nextRow, 1, 1, 7).setValues([[
+    data.fecha,
+    data.alumno,
+    data.tipo,
+    data.situacion,
+    data.descripcion,
+    data.accion,
+    data.estatus
+  ]]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, rowNumber: nextRow }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    const STORAGE_KEY = 'bitacora_artes_2026_2027_records_v1';
+    const URL_KEY = 'bitacora_artes_2026_2027_script_url_v1';
+
+    const todayISO = () => {
+      const d = new Date();
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+    };
+
+    const SAMPLE_RECORDS = [
+      {
+        id: 'demo-1',
+        group: '1° A',
+        fecha: todayISO(),
+        alumno: 'Todo el grupo',
+        tipo: 'Avance de clase',
+        situacion: 'Teoría del color: círculo cromático (PDA)',
+        descripcion: 'Se trabajó mezcla de primarios y secundarios con témpera.',
+        accion: 'Llamada de atención verbal',
+        estatus: 'Resuelto'
+      },
+      {
+        id: 'demo-2',
+        group: '1° A',
+        fecha: todayISO(),
+        alumno: 'Mateo Hernández López',
+        tipo: 'Incidencia académica',
+        situacion: 'Falta de material de Artes',
+        descripcion: 'No trajo pinceles ni acuarelas por segunda ocasión.',
+        accion: 'Recado en libreta / Agenda',
+        estatus: 'Pendiente'
+      },
+      {
+        id: 'demo-3',
+        group: '1° F',
+        fecha: todayISO(),
+        alumno: 'Sofía Ramírez Cruz',
+        tipo: 'Reconocimiento',
+        situacion: 'Entrega destacada / Participación',
+        descripcion: 'Lámina de composición con excelente limpieza y contraste.',
+        accion: 'Recado en libreta / Agenda',
+        estatus: 'Resuelto'
+      },
+      {
+        id: 'demo-4',
+        group: '2° B',
+        fecha: todayISO(),
+        alumno: 'Diego Morales Vega',
+        tipo: 'Incidencia conductual',
+        situacion: 'Conducta disruptiva / Indisciplina',
+        descripcion: 'Interrumpió la explicación del proyecto mural.',
+        accion: 'Citatorio / Acuerdo con tutor',
+        estatus: 'En seguimiento'
+      }
+    ];
+
+    let state = {
+      activeGroup: '1° A',
+      records: [],
+      scriptUrl: '',
+      selectedTipo: 'Avance de clase',
+      selectedStatus: 'Pendiente',
+      filterTipo: 'ALL',
+      filterStatus: 'ALL',
+      searchQuery: '',
+      pendingDeleteId: null
+    };
+
+    function loadStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) state.records = parsed;
+        } else {
+          state.records = SAMPLE_RECORDS;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+        }
+        const url = localStorage.getItem(URL_KEY);
+        if (url) state.scriptUrl = url;
+      } catch (e) {
+        state.records = SAMPLE_RECORDS;
+      }
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function renderGroupTabs() {
+      const container = document.getElementById('groupTabs');
+      const tabs = [...GROUPS, 'Todos'];
+      container.innerHTML = tabs.map(g => {
+        const active = state.activeGroup === g;
+        const count = g === 'Todos'
+          ? state.records.filter(r => r.estatus !== 'Resuelto').length
+          : state.records.filter(r => r.group === g && r.estatus === 'Pendiente').length;
+        return `
+          <button type="button" data-group="${g}" class="group-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${active ? 'bg-white text-[#1e3a5f] shadow-sm' : 'text-slate-200 hover:bg-white/10'}">
+            <span>${g}</span>
+            ${count > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${active ? 'bg-rose-100 text-rose-700' : 'bg-rose-500 text-white'}">${count}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.group-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeGroup = btn.dataset.group;
+          if (state.activeGroup !== 'Todos') {
+            document.getElementById('inputGroup').value = state.activeGroup;
+          }
+          renderAll();
+        });
+      });
+    }
+
+    function renderKPIs() {
+      const list = state.activeGroup === 'Todos'
+        ? state.records
+        : state.records.filter(r => r.group === state.activeGroup);
+      const total = list.length;
+      const pendientes = list.filter(r => r.estatus === 'Pendiente').length;
+      const seguimiento = list.filter(r => r.estatus === 'En seguimiento').length;
+      const resueltos = list.filter(r => r.estatus === 'Resuelto').length;
+      const reconocimientos = list.filter(r => r.tipo === 'Reconocimiento').length;
+
+      const cards = [
+        { label: 'Total registros', val: total, color: 'text-slate-900', bg: 'bg-white' },
+        { label: 'Pendientes', val: pendientes, color: 'text-rose-700', bg: 'bg-rose-50/70 border-rose-200' },
+        { label: 'En seguimiento', val: seguimiento, color: 'text-amber-700', bg: 'bg-amber-50/70 border-amber-200' },
+        { label: 'Resueltos', val: resueltos, color: 'text-emerald-700', bg: 'bg-emerald-50/70 border-emerald-200' },
+        { label: 'Reconocimientos', val: reconocimientos, color: 'text-blue-700', bg: 'bg-blue-50/70 border-blue-200' }
+      ];
+
+      document.getElementById('kpiRow').innerHTML = cards.map(c => `
+        <div class="${c.bg} rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">${c.label}</p>
+          <p class="text-2xl font-extrabold ${c.color} mt-0.5">${c.val}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderFormControls() {
+      const groupSelect = document.getElementById('inputGroup');
+      if (groupSelect.options.length === 0) {
+        groupSelect.innerHTML = GROUPS.map(g => `<option value="${g}">${g}</option>`).join('');
+      }
+      if (state.activeGroup !== 'Todos') {
+        groupSelect.value = state.activeGroup;
+      }
+      document.getElementById('formGroupLabel').textContent = groupSelect.value;
+
+      const tipoContainer = document.getElementById('tipoButtons');
+      tipoContainer.innerHTML = CATALOGS.tipos.map(t => {
+        const active = state.selectedTipo === t.label;
+        return `
+          <button type="button" data-tipo="${t.label}" class="tipo-btn text-left px-3 py-2 rounded-xl border text-xs font-semibold transition ${active ? t.activeBg : `${t.bg} ${t.text} ${t.border} hover:opacity-90`}">
+            ${t.label}
+          </button>
+        `;
+      }).join('');
+      tipoContainer.querySelectorAll('.tipo-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedTipo = btn.dataset.tipo;
+          renderFormControls();
+        });
+      });
+
+      const statusContainer = document.getElementById('statusButtons');
+      statusContainer.innerHTML = CATALOGS.estatus.map(s => {
+        const active = state.selectedStatus === s.label;
+        return `
+          <button type="button" data-status="${s.label}" class="status-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition ${active ? s.active : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+            ${s.label}
+          </button>
+        `;
+      }).join('');
+      statusContainer.querySelectorAll('.status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedStatus = btn.dataset.status;
+          renderFormControls();
+        });
+      });
+    }
+
+    function renderStaticCatalogs() {
+      const sitChips = document.getElementById('situationChips');
+      sitChips.innerHTML = CATALOGS.situaciones.map(s => `
+        <button type="button" class="sit-chip px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#1e3a5f] border border-slate-200 transition" data-val="${s}">
+          ${s}
+        </button>
+      `).join('');
+      sitChips.querySelectorAll('.sit-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('inputSituation').value = btn.dataset.val;
+        });
+      });
+
+      const actionSelect = document.getElementById('inputAction');
+      actionSelect.innerHTML = CATALOGS.acciones.map(a => `<option value="${a}">${a}</option>`).join('');
+
+      const filterTipo = document.getElementById('filterTipo');
+      filterTipo.innerHTML = `<option value="ALL">Todos los tipos</option>` +
+        CATALOGS.tipos.map(t => `<option value="${t.label}">${t.label}</option>`).join('');
+    }
+
+    function renderFilterStatusPills() {
+      const container = document.getElementById('filterStatusPills');
+      const options = ['ALL', ...CATALOGS.estatus.map(s => s.label)];
+      container.innerHTML = options.map(opt => {
+        const active = state.filterStatus === opt;
+        const label = opt === 'ALL' ? 'Todos' : opt;
+        return `
+          <button type="button" data-fstatus="${opt}" class="fstatus-pill px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${active ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+      container.querySelectorAll('.fstatus-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterStatus = btn.dataset.fstatus;
+          renderFilterStatusPills();
+          renderRecordsList();
+        });
+      });
+    }
+
+    function renderRecordsList() {
+      document.getElementById('listTitleGroup').textContent = state.activeGroup;
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.records.filter(r => {
+        if (state.activeGroup !== 'Todos' && r.group !== state.activeGroup) return false;
+        if (state.filterTipo !== 'ALL' && r.tipo !== state.filterTipo) return false;
+        if (state.filterStatus !== 'ALL' && r.estatus !== state.filterStatus) return false;
+        if (q) {
+          const hay = `${r.alumno} ${r.situacion} ${r.descripcion} ${r.accion} ${r.group}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('recordsList');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">Sin registros con estos filtros</p>
+            <p class="text-xs text-slate-500 mt-1">Usa el formulario de la izquierda para capturar un avance, incidencia o reconocimiento.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        const tipoMeta = CATALOGS.tipos.find(t => t.label === r.tipo) || CATALOGS.tipos[0];
+        const statusMeta = CATALOGS.estatus.find(s => s.label === r.estatus) || CATALOGS.estatus[0];
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-[#1e3a5f] text-white text-[11px] font-bold">${r.group}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${tipoMeta.badge}">${r.tipo}</span>
+                <span class="text-xs text-slate-500 font-medium">${r.fecha}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <select data-id="${r.id}" class="row-status-select rounded-full border px-2.5 py-0.5 text-[11px] font-semibold cursor-pointer focus:outline-none ${statusMeta.badge}">
+                  ${CATALOGS.estatus.map(s => `<option value="${s.label}" ${s.label === r.estatus ? 'selected' : ''}>${s.label}</option>`).join('')}
+                </select>
+                <button type="button" data-del="${r.id}" class="btn-delete-rec p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Eliminar registro">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-sm font-bold text-slate-900">${escapeHtml(r.alumno)}</p>
+              <p class="text-xs font-semibold text-[#1e3a5f] mt-0.5">${escapeHtml(r.situacion)}</p>
+              ${r.descripcion ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(r.descripcion)}</p>` : ''}
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <span><strong>Acción:</strong> ${escapeHtml(r.accion)}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.row-status-select').forEach(sel => {
+        sel.addEventListener('change', async () => {
+          const rec = state.records.find(x => x.id === sel.dataset.id);
+          if (!rec) return;
+          rec.estatus = sel.value;
+          saveRecords();
+          renderKPIs();
+          renderGroupTabs();
+          renderRecordsList();
+          if (state.scriptUrl && rec.rowNumber) {
+            try {
+              await fetch(state.scriptUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                  action: 'updateStatus',
+                  group: rec.group,
+                  rowNumber: rec.rowNumber,
+                  estatus: rec.estatus
+                })
+              });
+              showToast('Estatus actualizado en Google Sheets');
+            } catch (err) {
+              showToast('Actualizado localmente (revisa conexión)');
+            }
+          } else {
+            showToast('Estatus actualizado');
+          }
+        });
+      });
+
+      container.querySelectorAll('.btn-delete-rec').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.pendingDeleteId = btn.dataset.del;
+          const modal = document.getElementById('deleteModal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateSyncBadge() {
+      const badge = document.getElementById('syncBadge');
+      const btnSync = document.getElementById('btnSyncNow');
+      const btnDisconnect = document.getElementById('btnDisconnectUrl');
+      const btnCopyShare = document.getElementById('btnCopyShareLink');
+      if (state.scriptUrl) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Conectado a Sheets';
+        btnSync.classList.remove('hidden');
+        btnSync.classList.add('inline-flex');
+        btnDisconnect.classList.remove('hidden');
+        btnCopyShare.classList.remove('hidden');
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-300"></span> Modo local';
+        btnSync.classList.add('hidden');
+        btnSync.classList.remove('inline-flex');
+        btnDisconnect.classList.add('hidden');
+        btnCopyShare.classList.add('hidden');
+      }
+    }
+
+    async function syncFromSheets() {
+      if (!state.scriptUrl) return;
+      try {
+        showToast('Sincronizando con Google Sheets...');
+        const res = await fetch(state.scriptUrl);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.records)) {
+          state.records = data.records.reverse();
+          saveRecords();
+          renderAll();
+          showToast('Sincronizado con Google Sheets');
+        } else {
+          showToast('No se pudieron leer los registros');
+        }
+      } catch (err) {
+        showToast('Error al conectar con Google Sheets');
+      }
+    }
+
+    function renderAll() {
+      renderGroupTabs();
+      renderKPIs();
+      renderFormControls();
+      renderFilterStatusPills();
+      renderRecordsList();
+      updateSyncBadge();
+      lucide.createIcons();
+    }
+
+    // Event Bindings
+    document.getElementById('inputGroup').addEventListener('change', (e) => {
+      document.getElementById('formGroupLabel').textContent = e.target.value;
+    });
+
+    document.getElementById('btnWholeGroup').addEventListener('click', () => {
+      const inp = document.getElementById('inputStudent');
+      inp.value = 'Todo el grupo';
+      inp.focus();
+    });
+
+    document.getElementById('btnClearForm').addEventListener('click', () => {
+      document.getElementById('inputStudent').value = '';
+      document.getElementById('inputSituation').value = '';
+      document.getElementById('inputDesc').value = '';
+      document.getElementById('inputDate').value = todayISO();
+    });
+
+    document.getElementById('recordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const group = document.getElementById('inputGroup').value;
+      const fecha = document.getElementById('inputDate').value || todayISO();
+      const alumno = document.getElementById('inputStudent').value.trim();
+      const situacion = document.getElementById('inputSituation').value.trim();
+      const descripcion = document.getElementById('inputDesc').value.trim();
+      const accion = document.getElementById('inputAction').value;
+
+      if (!alumno || !situacion) return;
+
+      const newRecord = {
+        id: 'rec-' + Date.now(),
+        group,
+        fecha,
+        alumno,
+        tipo: state.selectedTipo,
+        situacion,
+        descripcion,
+        accion,
+        estatus: state.selectedStatus
+      };
+
+      state.records.unshift(newRecord);
+      state.activeGroup = group;
+      saveRecords();
+
+      document.getElementById('inputStudent').value = '';
+      document.getElementById('inputSituation').value = '';
+      document.getElementById('inputDesc').value = '';
+      renderAll();
+
+      if (state.scriptUrl) {
+        try {
+          const res = await fetch(state.scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(newRecord)
+          });
+          const data = await res.json();
+          if (data && data.rowNumber) {
+            newRecord.rowNumber = data.rowNumber;
+            saveRecords();
+          }
+          showToast(`Guardado en ${group} y sincronizado con Sheets`);
+        } catch (err) {
+          showToast(`Guardado en ${group} (pendiente de conexión)`);
+        }
+      } else {
+        showToast(`Registro guardado en ${group}`);
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderRecordsList();
+    });
+
+    document.getElementById('filterTipo').addEventListener('change', (e) => {
+      state.filterTipo = e.target.value;
+      renderRecordsList();
+    });
+
+    // Modal handlers
+    document.getElementById('btnOpenSyncModal').addEventListener('click', () => {
+      document.getElementById('inputScriptUrl').value = state.scriptUrl || '';
+      const modal = document.getElementById('syncModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('btnCloseSyncModal').addEventListener('click', () => {
+      const modal = document.getElementById('syncModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('btnSaveScriptUrl').addEventListener('click', () => {
+      const url = document.getElementById('inputScriptUrl').value.trim();
+      if (!url.startsWith('https://')) {
+        showToast('Ingresa una URL válida de Apps Script (https://...)');
+        return;
+      }
+      state.scriptUrl = url;
+      try { localStorage.setItem(URL_KEY, url); } catch (e) {}
+      updateSyncBadge();
+      const modal = document.getElementById('syncModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      syncFromSheets();
+    });
+
+    document.getElementById('btnDisconnectUrl').addEventListener('click', () => {
+      state.scriptUrl = '';
+      try { localStorage.removeItem(URL_KEY); } catch (e) {}
+      document.getElementById('inputScriptUrl').value = '';
+      updateSyncBadge();
+      showToast('Desconectado de Google Sheets (modo local)');
+    });
+
+    document.getElementById('btnSyncNow').addEventListener('click', syncFromSheets);
+
+    document.getElementById('btnCopyCode').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(APPS_SCRIPT_CODE);
+        showToast('Código Apps Script copiado');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = APPS_SCRIPT_CODE;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Código Apps Script copiado');
+      }
+    });
+
+    document.getElementById('btnCancelDelete').addEventListener('click', () => {
+      state.pendingDeleteId = null;
+      const modal = document.getElementById('deleteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('btnCopyShareLink').addEventListener('click', async () => {
+      if (!state.scriptUrl) return;
+      const base = window.location.origin + window.location.pathname;
+      const shareUrl = `${base}?script=${encodeURIComponent(state.scriptUrl)}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Enlace configurado copiado (ábrelo en tu iPhone o Mac)');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Enlace configurado copiado (ábrelo en tu iPhone o Mac)');
+      }
+    });
+
+    document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
+      const targetId = state.pendingDeleteId;
+      state.pendingDeleteId = null;
+      const modal = document.getElementById('deleteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+
+      if (!targetId) return;
+      const rec = state.records.find(r => r.id === targetId);
+      state.records = state.records.filter(r => r.id !== targetId);
+      saveRecords();
+      renderAll();
+
+      if (state.scriptUrl && rec && rec.rowNumber) {
+        try {
+          await fetch(state.scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'delete',
+              group: rec.group,
+              rowNumber: rec.rowNumber
+            })
+          });
+          showToast('Registro eliminado en Google Sheets');
+          syncFromSheets();
+        } catch (err) {
+          showToast('Eliminado localmente (revisa conexión)');
+        }
+      } else {
+        showToast('Registro eliminado');
+      }
+    });
+
+    // Init
+    loadStorage();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const scriptParam = params.get('script');
+      if (scriptParam && scriptParam.startsWith('https://')) {
+        state.scriptUrl = scriptParam;
+        localStorage.setItem(URL_KEY, scriptParam);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    } catch (e) {}
+    document.getElementById('inputDate').value = todayISO();
+    document.getElementById('appsScriptCode').textContent = APPS_SCRIPT_CODE;
+    renderStaticCatalogs();
+    renderAll();
+    if (state.scriptUrl) syncFromSheets();
+  </script>
+</body>
+</html>
