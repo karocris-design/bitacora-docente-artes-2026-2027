@@ -56,8 +56,25 @@
       </div>
     </div>
 
-    <!-- Group Selector Bar -->
-    <div class="bg-[#162d4a] border-t border-white/10">
+    <!-- Primary View Switcher (Capturar vs Todos los registros) -->
+    <div class="bg-[#193354] border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 py-2">
+        <div class="grid grid-cols-2 sm:inline-flex gap-1.5 bg-[#12253d] p-1 rounded-xl">
+          <button id="btnViewCapture" type="button" class="view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#1e3a5f] shadow-sm">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            <span>Capturar</span>
+          </button>
+          <button id="btnViewAll" type="button" class="view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition text-slate-200 hover:bg-white/10">
+            <i data-lucide="list" class="w-3.5 h-3.5"></i>
+            <span>Todos los registros</span>
+            <span id="allCountBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group Selector Bar (only shown in Capturar view) -->
+    <div id="groupBar" class="bg-[#162d4a] border-t border-white/10">
       <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="groupTabs">
         <!-- Populated by JS -->
       </div>
@@ -65,17 +82,17 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
+  <main class="max-w-6xl w-full mx-auto px-4 py-5 pb-24 sm:pb-6 flex-1 space-y-5">
 
     <!-- KPI Summary Row -->
     <section class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="kpiRow">
       <!-- Populated by JS -->
     </section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <div id="mainGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
       <!-- Left Column: Quick Capture Form -->
-      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <section id="captureSection" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-2">
             <span class="w-8 h-8 rounded-lg bg-blue-50 text-[#1e3a5f] flex items-center justify-center">
@@ -96,7 +113,7 @@
         </button>
 
         <form id="recordForm" class="space-y-4">
-          <!-- Group (if Todos is selected, allow picking) & Date -->
+          <!-- Group & Date -->
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="inputGroup" class="block text-xs font-semibold text-slate-700 mb-1">Grupo</label>
@@ -166,22 +183,31 @@
         </form>
       </section>
 
-      <!-- Right Column: History & Filters -->
-      <section class="lg:col-span-7 space-y-4">
+      <!-- Right Column (or Full Width in Todos view): History & Filters -->
+      <section id="recordsSection" class="lg:col-span-7 space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-            <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="clipboard-list" class="w-4 h-4 text-[#1e3a5f]"></i>
-              Registros de <span id="listTitleGroup" class="text-[#1e3a5f]">1° A</span>
-            </h2>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="clipboard-list" class="w-4 h-4 text-[#1e3a5f]"></i>
+                <span id="listHeadingPrefix">Registros de</span> <span id="listTitleGroup" class="text-[#1e3a5f]">1° A</span>
+              </h2>
+              <button id="btnGoCaptureFromAll" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-xs font-semibold transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                Nuevo
+              </button>
+            </div>
             <div class="relative flex-1 sm:max-w-xs">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="searchInput" type="text" placeholder="Buscar alumno, tema o nota..." class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
+              <input id="searchInput" type="text" placeholder="Buscar alumno, grupo, tema o nota..." class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
             </div>
           </div>
 
           <!-- Filters -->
           <div class="flex flex-wrap items-center gap-2">
+            <select id="filterGroup" class="hidden rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
+              <option value="ALL">Todos los grupos</option>
+            </select>
             <select id="filterTipo" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
               <option value="ALL">Todos los tipos</option>
             </select>
@@ -199,6 +225,23 @@
 
     </div>
   </main>
+
+  <!-- Mobile Bottom Navigation Bar (iPhone-friendly) -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg" style="padding-bottom: env(safe-area-inset-bottom);">
+    <div class="grid grid-cols-2">
+      <button id="btnMobileCapture" type="button" class="flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold text-[#1e3a5f] border-t-2 border-[#1e3a5f] transition">
+        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+        <span>Capturar</span>
+      </button>
+      <button id="btnMobileAll" type="button" class="flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-semibold text-slate-500 border-t-2 border-transparent transition">
+        <div class="relative">
+          <i data-lucide="list" class="w-5 h-5"></i>
+          <span id="mobileAllBadge" class="absolute -top-1.5 -right-3 px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-[#1e3a5f] text-white">0</span>
+        </div>
+        <span>Todos</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- Sync / Google Apps Script Modal -->
   <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
@@ -447,11 +490,13 @@ function doPost(e) {
     ];
 
     let state = {
+      view: 'capture', // 'capture' | 'all'
       activeGroup: '1° A',
+      filterGroup: 'ALL',
       records: [],
       scriptUrl: '',
       selectedTipo: 'Avance de clase',
-      selectedStatus: 'Pendiente',
+      selectedStatus: 'Resuelto',
       filterTipo: 'ALL',
       filterStatus: 'ALL',
       searchQuery: '',
@@ -493,14 +538,71 @@ function doPost(e) {
       }, 2800);
     }
 
+    function setView(nextView) {
+      state.view = nextView === 'all' ? 'all' : 'capture';
+      try {
+        const hash = state.view === 'all' ? '#todos' : '';
+        window.history.replaceState({}, document.title, window.location.pathname + hash);
+      } catch (e) {}
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderViewState() {
+      const isAll = state.view === 'all';
+      const groupBar = document.getElementById('groupBar');
+      const captureSection = document.getElementById('captureSection');
+      const recordsSection = document.getElementById('recordsSection');
+      const filterGroup = document.getElementById('filterGroup');
+      const btnGoCapture = document.getElementById('btnGoCaptureFromAll');
+      const btnViewCapture = document.getElementById('btnViewCapture');
+      const btnViewAll = document.getElementById('btnViewAll');
+      const btnMobileCapture = document.getElementById('btnMobileCapture');
+      const btnMobileAll = document.getElementById('btnMobileAll');
+      const allCountBadge = document.getElementById('allCountBadge');
+      const mobileAllBadge = document.getElementById('mobileAllBadge');
+
+      allCountBadge.textContent = state.records.length;
+      mobileAllBadge.textContent = state.records.length;
+
+      if (isAll) {
+        groupBar.classList.add('hidden');
+        captureSection.classList.add('hidden');
+        recordsSection.classList.remove('lg:col-span-7');
+        recordsSection.classList.add('lg:col-span-12');
+        filterGroup.classList.remove('hidden');
+        btnGoCapture.classList.remove('hidden');
+        btnGoCapture.classList.add('inline-flex');
+
+        btnViewCapture.className = 'view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition text-slate-200 hover:bg-white/10';
+        btnViewAll.className = 'view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#1e3a5f] shadow-sm';
+        allCountBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1e3a5f]/15 text-[#1e3a5f]';
+
+        btnMobileCapture.className = 'flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-semibold text-slate-500 border-t-2 border-transparent transition';
+        btnMobileAll.className = 'flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold text-[#1e3a5f] border-t-2 border-[#1e3a5f] transition';
+      } else {
+        groupBar.classList.remove('hidden');
+        captureSection.classList.remove('hidden');
+        recordsSection.classList.remove('lg:col-span-12');
+        recordsSection.classList.add('lg:col-span-7');
+        filterGroup.classList.add('hidden');
+        btnGoCapture.classList.add('hidden');
+        btnGoCapture.classList.remove('inline-flex');
+
+        btnViewCapture.className = 'view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#1e3a5f] shadow-sm';
+        btnViewAll.className = 'view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition text-slate-200 hover:bg-white/10';
+        allCountBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white';
+
+        btnMobileCapture.className = 'flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold text-[#1e3a5f] border-t-2 border-[#1e3a5f] transition';
+        btnMobileAll.className = 'flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-semibold text-slate-500 border-t-2 border-transparent transition';
+      }
+    }
+
     function renderGroupTabs() {
       const container = document.getElementById('groupTabs');
-      const tabs = [...GROUPS, 'Todos'];
-      container.innerHTML = tabs.map(g => {
+      container.innerHTML = GROUPS.map(g => {
         const active = state.activeGroup === g;
-        const count = g === 'Todos'
-          ? state.records.filter(r => r.estatus !== 'Resuelto').length
-          : state.records.filter(r => r.group === g && r.estatus === 'Pendiente').length;
+        const count = state.records.filter(r => r.group === g && r.estatus === 'Pendiente').length;
         return `
           <button type="button" data-group="${g}" class="group-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${active ? 'bg-white text-[#1e3a5f] shadow-sm' : 'text-slate-200 hover:bg-white/10'}">
             <span>${g}</span>
@@ -512,17 +614,15 @@ function doPost(e) {
       container.querySelectorAll('.group-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeGroup = btn.dataset.group;
-          if (state.activeGroup !== 'Todos') {
-            document.getElementById('inputGroup').value = state.activeGroup;
-          }
+          document.getElementById('inputGroup').value = state.activeGroup;
           renderAll();
         });
       });
     }
 
     function renderKPIs() {
-      const list = state.activeGroup === 'Todos'
-        ? state.records
+      const list = state.view === 'all'
+        ? (state.filterGroup === 'ALL' ? state.records : state.records.filter(r => r.group === state.filterGroup))
         : state.records.filter(r => r.group === state.activeGroup);
       const total = list.length;
       const pendientes = list.filter(r => r.estatus === 'Pendiente').length;
@@ -617,6 +717,10 @@ function doPost(e) {
       const actionSelect = document.getElementById('inputAction');
       actionSelect.innerHTML = CATALOGS.acciones.map(a => `<option value="${a}">${a}</option>`).join('');
 
+      const filterGroup = document.getElementById('filterGroup');
+      filterGroup.innerHTML = `<option value="ALL">Todos los grupos</option>` +
+        GROUPS.map(g => `<option value="${g}">${g}</option>`).join('');
+
       const filterTipo = document.getElementById('filterTipo');
       filterTipo.innerHTML = `<option value="ALL">Todos los tipos</option>` +
         CATALOGS.tipos.map(t => `<option value="${t.label}">${t.label}</option>`).join('');
@@ -644,11 +748,24 @@ function doPost(e) {
     }
 
     function renderRecordsList() {
-      document.getElementById('listTitleGroup').textContent = state.activeGroup;
+      const prefixEl = document.getElementById('listHeadingPrefix');
+      const titleEl = document.getElementById('listTitleGroup');
+      if (state.view === 'all') {
+        prefixEl.textContent = state.filterGroup === 'ALL' ? 'Todos los registros' : 'Registros de';
+        titleEl.textContent = state.filterGroup === 'ALL' ? '' : state.filterGroup;
+      } else {
+        prefixEl.textContent = 'Registros de';
+        titleEl.textContent = state.activeGroup;
+      }
+
       const q = state.searchQuery.trim().toLowerCase();
 
       const filtered = state.records.filter(r => {
-        if (state.activeGroup !== 'Todos' && r.group !== state.activeGroup) return false;
+        if (state.view === 'all') {
+          if (state.filterGroup !== 'ALL' && r.group !== state.filterGroup) return false;
+        } else {
+          if (r.group !== state.activeGroup) return false;
+        }
         if (state.filterTipo !== 'ALL' && r.tipo !== state.filterTipo) return false;
         if (state.filterStatus !== 'ALL' && r.estatus !== state.filterStatus) return false;
         if (q) {
@@ -659,11 +776,14 @@ function doPost(e) {
       });
 
       const container = document.getElementById('recordsList');
+      container.className = state.view === 'all'
+        ? 'grid grid-cols-1 md:grid-cols-2 gap-3'
+        : 'space-y-3';
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+          <div class="${state.view === 'all' ? 'md:col-span-2 ' : ''}bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
             <p class="text-sm font-semibold text-slate-700">Sin registros con estos filtros</p>
-            <p class="text-xs text-slate-500 mt-1">Usa el formulario de la izquierda para capturar un avance, incidencia o reconocimiento.</p>
+            <p class="text-xs text-slate-500 mt-1">Cambia los filtros o pulsa <strong>Capturar</strong> para agregar un registro nuevo.</p>
           </div>
         `;
         return;
@@ -796,6 +916,7 @@ function doPost(e) {
     }
 
     function renderAll() {
+      renderViewState();
       renderGroupTabs();
       renderKPIs();
       renderFormControls();
@@ -806,6 +927,18 @@ function doPost(e) {
     }
 
     // Event Bindings
+    document.getElementById('btnViewCapture').addEventListener('click', () => setView('capture'));
+    document.getElementById('btnViewAll').addEventListener('click', () => setView('all'));
+    document.getElementById('btnMobileCapture').addEventListener('click', () => setView('capture'));
+    document.getElementById('btnMobileAll').addEventListener('click', () => setView('all'));
+    document.getElementById('btnGoCaptureFromAll').addEventListener('click', () => setView('capture'));
+
+    document.getElementById('filterGroup').addEventListener('change', (e) => {
+      state.filterGroup = e.target.value;
+      renderKPIs();
+      renderRecordsList();
+    });
+
     document.getElementById('inputGroup').addEventListener('change', (e) => {
       document.getElementById('formGroupLabel').textContent = e.target.value;
     });
@@ -1014,6 +1147,9 @@ function doPost(e) {
 
     // Init
     loadStorage();
+    if (window.location.hash === '#todos') {
+      state.view = 'all';
+    }
     try {
       const params = new URLSearchParams(window.location.search);
       const scriptParam = params.get('script');
