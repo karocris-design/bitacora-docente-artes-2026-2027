@@ -113,15 +113,19 @@
         </button>
 
         <form id="recordForm" class="space-y-4">
-          <!-- Group & Date -->
-          <div class="grid grid-cols-2 gap-3">
-            <div>
+          <!-- Group, Date & Time -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="col-span-2 sm:col-span-1">
               <label for="inputGroup" class="block text-xs font-semibold text-slate-700 mb-1">Grupo</label>
               <select id="inputGroup" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"></select>
             </div>
             <div>
               <label for="inputDate" class="block text-xs font-semibold text-slate-700 mb-1">Fecha</label>
               <input id="inputDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
+            </div>
+            <div>
+              <label for="inputTime" class="block text-xs font-semibold text-slate-700 mb-1">Hora</label>
+              <input id="inputTime" type="time" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
             </div>
           </div>
 
@@ -381,7 +385,8 @@ function doGet() {
     values.forEach((row, idx) => {
       if (!row[0] && !row[1] && !row[2]) return;
       const fecha = row[0] instanceof Date
-        ? Utilities.formatDate(row[0], ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd')
+        ? Utilities.formatDate(row[0], ss.getSpreadsheetTimeZone(),
+            Utilities.formatDate(row[0], ss.getSpreadsheetTimeZone(), 'HH:mm') === '00:00' ? 'yyyy-MM-dd' : 'yyyy-MM-dd HH:mm')
         : String(row[0] || '');
       records.push({
         id: group + '_r' + (idx + 6),
@@ -441,6 +446,54 @@ function doPost(e) {
       const offset = d.getTimezoneOffset() * 60000;
       return new Date(d.getTime() - offset).toISOString().slice(0, 10);
     };
+
+    const nowTimeHM = () => {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    };
+
+    function parseRecordTimestamp(r) {
+      const raw = String(r.fecha || '').trim().replace(/^'/, '');
+      // Match YYYY-MM-DD[ HH:mm[:ss]]
+      let m = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+      if (m) {
+        return new Date(
+          Number(m[1]), Number(m[2]) - 1, Number(m[3]),
+          Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)
+        ).getTime();
+      }
+      // Match DD/MM/YYYY[ HH:mm[:ss]]
+      m = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+      if (m) {
+        return new Date(
+          Number(m[3]), Number(m[2]) - 1, Number(m[1]),
+          Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)
+        ).getTime();
+      }
+      return Number(r.createdAt || 0);
+    }
+
+    function formatFechaHora(fechaStr) {
+      const raw = String(fechaStr || '').trim().replace(/^'/, '');
+      const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/);
+      if (m) {
+        const dmy = `${m[3]}/${m[2]}/${m[1]}`;
+        return m[4] ? `${dmy} · ${m[4]}` : dmy;
+      }
+      return raw;
+    }
+
+    function sortRecordsDesc(list) {
+      return [...list].sort((a, b) => {
+        const diff = parseRecordTimestamp(b) - parseRecordTimestamp(a);
+        if (diff !== 0) return diff;
+        const cDiff = Number(b.createdAt || 0) - Number(a.createdAt || 0);
+        if (cDiff !== 0) return cDiff;
+        return Number(b.rowNumber || 0) - Number(a.rowNumber || 0);
+      });
+    }
 
     const SAMPLE_RECORDS = [
       {
@@ -760,7 +813,7 @@ function doPost(e) {
 
       const q = state.searchQuery.trim().toLowerCase();
 
-      const filtered = state.records.filter(r => {
+      const filtered = sortRecordsDesc(state.records.filter(r => {
         if (state.view === 'all') {
           if (state.filterGroup !== 'ALL' && r.group !== state.filterGroup) return false;
         } else {
@@ -769,11 +822,11 @@ function doPost(e) {
         if (state.filterTipo !== 'ALL' && r.tipo !== state.filterTipo) return false;
         if (state.filterStatus !== 'ALL' && r.estatus !== state.filterStatus) return false;
         if (q) {
-          const hay = `${r.alumno} ${r.situacion} ${r.descripcion} ${r.accion} ${r.group}`.toLowerCase();
+          const hay = `${r.alumno} ${r.situacion} ${r.descripcion} ${r.accion} ${r.group} ${r.fecha}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
-      });
+      }));
 
       const container = document.getElementById('recordsList');
       container.className = state.view === 'all'
@@ -798,7 +851,10 @@ function doPost(e) {
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2 py-0.5 rounded-md bg-[#1e3a5f] text-white text-[11px] font-bold">${r.group}</span>
                 <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${tipoMeta.badge}">${r.tipo}</span>
-                <span class="text-xs text-slate-500 font-medium">${r.fecha}</span>
+                <span class="inline-flex items-center gap-1 text-xs text-slate-500 font-medium">
+                  <i data-lucide="clock" class="w-3 h-3 text-slate-400"></i>
+                  ${escapeHtml(formatFechaHora(r.fecha))}
+                </span>
               </div>
               <div class="flex items-center gap-1.5">
                 <select data-id="${r.id}" class="row-status-select rounded-full border px-2.5 py-0.5 text-[11px] font-semibold cursor-pointer focus:outline-none ${statusMeta.badge}">
@@ -917,7 +973,7 @@ function doPost(e) {
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.records)) {
           lastSyncAt = Date.now();
-          state.records = data.records.reverse();
+          state.records = sortRecordsDesc(data.records);
           saveRecords();
           renderAll();
           if (!silent) showToast(`Sincronizado (${state.records.length} registros)`);
@@ -971,6 +1027,7 @@ function doPost(e) {
 
     document.getElementById('btnQuickNoIssues').addEventListener('click', () => {
       document.getElementById('inputDate').value = todayISO();
+      document.getElementById('inputTime').value = nowTimeHM();
       document.getElementById('inputStudent').value = 'Todo el grupo';
       state.selectedTipo = 'Sesión sin incidencias';
       state.selectedStatus = 'Resuelto';
@@ -987,12 +1044,15 @@ function doPost(e) {
       document.getElementById('inputSituation').value = '';
       document.getElementById('inputDesc').value = '';
       document.getElementById('inputDate').value = todayISO();
+      document.getElementById('inputTime').value = nowTimeHM();
     });
 
     document.getElementById('recordForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const group = document.getElementById('inputGroup').value;
-      const fecha = document.getElementById('inputDate').value || todayISO();
+      const fechaSolo = document.getElementById('inputDate').value || todayISO();
+      const hora = document.getElementById('inputTime').value || nowTimeHM();
+      const fecha = `${fechaSolo} ${hora}`;
       const alumno = document.getElementById('inputStudent').value.trim();
       const situacion = document.getElementById('inputSituation').value.trim();
       const descripcion = document.getElementById('inputDesc').value.trim();
@@ -1002,6 +1062,7 @@ function doPost(e) {
 
       const newRecord = {
         id: 'rec-' + Date.now(),
+        createdAt: Date.now(),
         group,
         fecha,
         alumno,
@@ -1013,20 +1074,23 @@ function doPost(e) {
       };
 
       state.records.unshift(newRecord);
+      state.records = sortRecordsDesc(state.records);
       state.activeGroup = group;
       saveRecords();
 
       document.getElementById('inputStudent').value = '';
       document.getElementById('inputSituation').value = '';
       document.getElementById('inputDesc').value = '';
+      document.getElementById('inputTime').value = nowTimeHM();
       renderAll();
 
       if (state.scriptUrl) {
         try {
+          const payload = { ...newRecord, fecha: "'" + newRecord.fecha };
           const res = await fetch(state.scriptUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(newRecord)
+            body: JSON.stringify(payload)
           });
           const data = await res.json().catch(() => null);
           if (data && data.ok && data.rowNumber) {
@@ -1185,6 +1249,7 @@ function doPost(e) {
       }
     } catch (e) {}
     document.getElementById('inputDate').value = todayISO();
+    document.getElementById('inputTime').value = nowTimeHM();
     document.getElementById('appsScriptCode').textContent = APPS_SCRIPT_CODE;
     renderStaticCatalogs();
     renderAll();

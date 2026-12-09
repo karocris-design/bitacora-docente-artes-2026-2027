@@ -12,7 +12,8 @@ function doGet() {
     values.forEach((row, idx) => {
       if (!row[0] && !row[1] && !row[2]) return;
       const fecha = row[0] instanceof Date
-        ? Utilities.formatDate(row[0], ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd')
+        ? Utilities.formatDate(row[0], ss.getSpreadsheetTimeZone(),
+            Utilities.formatDate(row[0], ss.getSpreadsheetTimeZone(), 'HH:mm') === '00:00' ? 'yyyy-MM-dd' : 'yyyy-MM-dd HH:mm')
         : String(row[0] || '');
       records.push({
         id: group + '_r' + (idx + 6),
