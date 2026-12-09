@@ -827,24 +827,35 @@ function doPost(e) {
         sel.addEventListener('change', async () => {
           const rec = state.records.find(x => x.id === sel.dataset.id);
           if (!rec) return;
-          rec.estatus = sel.value;
+          const nextStatus = sel.value;
+          rec.estatus = nextStatus;
           saveRecords();
           renderKPIs();
           renderGroupTabs();
           renderRecordsList();
-          if (state.scriptUrl && rec.rowNumber) {
+          if (state.scriptUrl) {
+            if (!rec.rowNumber) {
+              showToast('Sincronizando fila con Sheets antes de actualizar...');
+              await syncFromSheets(true);
+              return;
+            }
             try {
-              await fetch(state.scriptUrl, {
+              const res = await fetch(state.scriptUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                   action: 'updateStatus',
                   group: rec.group,
                   rowNumber: rec.rowNumber,
-                  estatus: rec.estatus
+                  estatus: nextStatus
                 })
               });
-              showToast('Estatus actualizado en Google Sheets');
+              const data = await res.json().catch(() => ({ ok: res.ok }));
+              if (data && data.ok) {
+                showToast('Estatus actualizado en Google Sheets');
+              } else {
+                showToast('No se pudo actualizar en Sheets (revisa conexión)');
+              }
             } catch (err) {
               showToast('Actualizado localmente (revisa conexión)');
             }
@@ -896,24 +907,33 @@ function doPost(e) {
       }
     }
 
-    async function syncFromSheets() {
+    let lastSyncAt = 0;
+    async function syncFromSheets(silent = false) {
       if (!state.scriptUrl) return;
       try {
-        showToast('Sincronizando con Google Sheets...');
-        const res = await fetch(state.scriptUrl);
+        if (!silent) showToast('Sincronizando con Google Sheets...');
+        const sep = state.scriptUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${state.scriptUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.records)) {
+          lastSyncAt = Date.now();
           state.records = data.records.reverse();
           saveRecords();
           renderAll();
-          showToast('Sincronizado con Google Sheets');
+          if (!silent) showToast(`Sincronizado (${state.records.length} registros)`);
         } else {
-          showToast('No se pudieron leer los registros');
+          if (!silent) showToast('No se pudieron leer los registros');
         }
       } catch (err) {
-        showToast('Error al conectar con Google Sheets');
+        if (!silent) showToast('Error al conectar con Google Sheets');
       }
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.scriptUrl && Date.now() - lastSyncAt > 4000) {
+        syncFromSheets(true);
+      }
+    });
 
     function renderAll() {
       renderViewState();
@@ -1008,12 +1028,17 @@ function doPost(e) {
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(newRecord)
           });
-          const data = await res.json();
-          if (data && data.rowNumber) {
+          const data = await res.json().catch(() => null);
+          if (data && data.ok && data.rowNumber) {
             newRecord.rowNumber = data.rowNumber;
+            newRecord.id = `${group}_r${data.rowNumber}`;
             saveRecords();
+            renderRecordsList();
+            showToast(`Guardado en ${group} y sincronizado con Sheets`);
+          } else {
+            showToast(`Guardado en ${group}, verificando en Sheets...`);
+            setTimeout(() => syncFromSheets(true), 800);
           }
-          showToast(`Guardado en ${group} y sincronizado con Sheets`);
         } catch (err) {
           showToast(`Guardado en ${group} (pendiente de conexión)`);
         }
