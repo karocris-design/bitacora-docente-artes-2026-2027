@@ -4,354 +4,572 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Bitácora Artes" />
-  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="theme-color" content="#FAF8FF" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <title>Bitácora Docente · Artes Visuales 2026-2027</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <title>Bitácora Escolar · Artes Visuales 2026-2027</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'light-primary': '#0037B0',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1D4ED8',
+            'light-on-primary-container': '#CAD3FF',
+            'light-secondary': '#4D5B94',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#B0BEFE',
+            'light-on-secondary-container': '#3D4C83',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FAF8FF',
+            'light-on-background': '#1A1B23',
+            'light-surface': '#FAF8FF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F3F2FE',
+            'light-surface-container': '#EDEDF9',
+            'light-surface-container-high': '#E8E7F3',
+            'light-on-surface': '#1A1B23',
+            'light-on-surface-variant': '#434655',
+            'light-outline': '#747686',
+            'light-outline-variant': '#C4C5D7',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Jost"', 'sans-serif'],
+            'headline': ['"Jost"', 'sans-serif'],
+            'title': ['"Radio Canada Big"', 'sans-serif'],
+            'body': ['"Radio Canada Big"', 'sans-serif'],
+            'label': ['"Radio Canada Big"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Radio+Canada+Big:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+
   <style>
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Radio Canada Big', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-light-surface text-light-on-surface antialiased min-h-screen">
 
-  <!-- Top Header -->
-  <header class="bg-[#1e3a5f] text-white sticky top-0 z-30 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-          <i data-lucide="palette" class="w-5 h-5 text-amber-300"></i>
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold leading-tight">Bitácora Docente · Artes Visuales</h1>
-          <p class="text-xs text-slate-200">Ciclo 2026–2027 · Grupos 1° A–F y 2° A–D</p>
-        </div>
+  <div class="min-h-screen max-w-md md:max-w-3xl mx-auto bg-light-surface flex flex-col gap-4 px-4 pt-4 pb-24 sm:pb-10" style="padding-top: max(16px, env(safe-area-inset-top));">
+
+    <!-- Top Header & Sync Badge -->
+    <header class="flex items-center justify-between gap-2">
+      <div class="flex flex-col">
+        <h1 class="font-headline text-[22px] leading-[28px] font-semibold text-light-on-surface">Bitácora Escolar</h1>
+        <p id="live-clock-label" class="font-mono text-[12px] leading-[16px] font-medium text-light-on-surface-variant tabular-nums">Artes Visuales · 2026–2027</p>
       </div>
 
-      <div class="flex items-center gap-2">
-        <span id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30">
-          <span class="w-2 h-2 rounded-full bg-amber-300"></span>
-          Modo local
-        </span>
-        <button id="btnSyncNow" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
-          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          Sincronizar
+      <div class="flex items-center gap-1.5">
+        <button id="btnSyncNow" type="button" class="hidden items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition active:scale-95" title="Sincronizar ahora">
+          <span class="material-symbols-outlined text-[18px]">sync</span>
         </button>
-        <button id="btnOpenSyncModal" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold shadow-sm transition">
-          <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
-          Conectar Sheets
+        <button id="btnOpenSyncModal" type="button" role="status" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-warning transition active:scale-95" title="Configurar conexión con Google Sheets">
+          <span id="syncIcon" class="material-symbols-outlined text-[15px]" aria-hidden="true">cloud_off</span>
+          <span id="syncLabel" class="font-label text-[12px] font-semibold">Conectar</span>
         </button>
       </div>
+    </header>
+
+    <!-- Segmented Top Navigation Tabs (Mi Día / Semana / Todos) -->
+    <div role="tablist" aria-label="Vistas principales" class="grid grid-cols-3 p-1 rounded-md bg-light-surface-container border border-light-outline-variant gap-1 sticky top-2 z-20">
+      <button role="tab" id="tab-hoy" aria-selected="true" aria-controls="panel-hoy" class="py-2 px-2 rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-[14px] font-semibold transition">
+        Mi Día
+      </button>
+      <button role="tab" id="tab-semana" aria-selected="false" aria-controls="panel-semana" class="py-2 px-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-[14px] font-semibold transition">
+        Semana
+      </button>
+      <button role="tab" id="tab-bitacora" aria-selected="false" aria-controls="panel-bitacora" class="py-2 px-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-[14px] font-semibold transition inline-flex items-center justify-center gap-1">
+        <span>Todos</span>
+        <span id="allCountBadge" class="font-mono text-[11px] font-semibold px-1.5 py-0.2 rounded-full bg-light-surface-container-high text-light-on-surface-variant tabular-nums">0</span>
+      </button>
     </div>
 
-    <!-- Primary View Switcher (Capturar vs Todos los registros) -->
-    <div class="bg-[#193354] border-t border-white/10">
-      <div class="max-w-6xl mx-auto px-4 py-2">
-        <div class="grid grid-cols-2 sm:inline-flex gap-1.5 bg-[#12253d] p-1 rounded-xl">
-          <button id="btnViewCapture" type="button" class="view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#1e3a5f] shadow-sm">
-            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-            <span>Capturar</span>
-          </button>
-          <button id="btnViewAll" type="button" class="view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition text-slate-200 hover:bg-white/10">
-            <i data-lucide="list" class="w-3.5 h-3.5"></i>
-            <span>Todos los registros</span>
-            <span id="allCountBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white">0</span>
-          </button>
+    <!-- ==================== TAB 1: MI DÍA ==================== -->
+    <main role="tabpanel" id="panel-hoy" aria-labelledby="tab-hoy" class="flex flex-col gap-5">
+
+      <!-- Clase Actual / Siguiente (Protagonista) -->
+      <section aria-label="Clase actual" class="flex flex-col gap-3">
+        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3.5">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="hero-status-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-[14px]">schedule</span>
+                  <span id="hero-status-text" class="font-label text-[12px] font-semibold">En curso</span>
+                </span>
+                <span id="hero-slot-time" class="font-mono text-[12px] font-medium text-light-on-surface-variant tabular-nums">—</span>
+              </div>
+              <h2 id="hero-group-title" class="font-headline text-[30px] leading-[36px] font-bold text-light-on-surface">Grupo 1° A</h2>
+            </div>
+
+            <div class="flex items-center gap-1" id="current-group-badges"></div>
+          </header>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div id="hero-progress-bar" class="h-full w-1/3 rounded-full bg-light-primary transition-all"></div>
+            </div>
+            <p id="hero-subtitle" class="text-[13px] leading-[18px] text-light-on-surface-variant">
+              Toca el botón para registrar trabajo, neuroplasticidad o incidencias en segundos.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="btnHeroLog" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-[14px] font-semibold hover:bg-light-primary-container active:scale-[0.98] transition">
+              <span class="material-symbols-outlined text-[20px]">edit_note</span>
+              <span id="btnHeroLogText">Registrar en 1° A</span>
+            </button>
+            <button id="btnHeroQuickOk" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-success-container text-on-success-container border border-success font-label text-[14px] font-semibold hover:opacity-90 active:scale-[0.98] transition">
+              <span class="material-symbols-outlined text-[20px]">check_circle</span>
+              <span>Sin incidencias (1 clic)</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Próximas clases -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px] text-light-primary">event_upcoming</span>
+              <h3 class="font-title text-[16px] font-semibold text-light-on-surface">Próximas clases</h3>
+            </div>
+            <button type="button" onclick="switchTab('semana')" class="font-label text-[12px] font-semibold text-light-primary hover:underline">Ver semana</button>
+          </div>
+          <div id="upcoming-classes" class="flex flex-col gap-2"></div>
         </div>
+      </section>
+
+      <!-- Carrusel horizontal de grupos de hoy (o todos los grupos) -->
+      <section aria-label="Grupos de hoy" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h3 id="today-carousel-title" class="font-title text-[16px] font-semibold text-light-on-surface">Tus grupos de hoy</h3>
+          <span class="font-label text-[12px] font-semibold text-light-on-surface-variant">Toca un grupo</span>
+        </div>
+        <div id="today-carousel" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 snap-x"></div>
+      </section>
+
+      <!-- Acceso rápido a cualquier grupo -->
+      <section aria-label="Todos los grupos" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h3 class="font-title text-[16px] font-semibold text-light-on-surface">Acceso rápido por grupo</h3>
+          <span class="font-label text-[12px] font-semibold text-light-on-surface-variant">1° A–F · 2° A–D</span>
+        </div>
+        <div id="quick-groups-grid" class="grid grid-cols-5 gap-1.5"></div>
+      </section>
+
+      <!-- Feed de últimos registros -->
+      <section aria-label="Últimos registros" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h3 class="font-title text-[16px] font-semibold text-light-on-surface">Últimos registros</h3>
+          <button type="button" onclick="switchTab('bitacora')" class="font-label text-[12px] font-semibold text-light-primary hover:underline">Ver todos</button>
+        </div>
+        <div id="recent-incidents-list" class="flex flex-col gap-2.5"></div>
+      </section>
+
+    </main>
+
+    <!-- ==================== TAB 2: SEMANA ==================== -->
+    <section role="tabpanel" id="panel-semana" aria-labelledby="tab-semana" class="hidden flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-title text-[16px] font-semibold text-light-on-surface">Horario semanal</h2>
+        <span class="text-[13px] text-light-on-surface-variant">Toca un grupo para anotar</span>
       </div>
-    </div>
 
-    <!-- Group Selector Bar (only shown in Capturar view) -->
-    <div id="groupBar" class="bg-[#162d4a] border-t border-white/10">
-      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="groupTabs">
-        <!-- Populated by JS -->
-      </div>
-    </div>
-  </header>
+      <!-- Selector de días de la semana -->
+      <div id="weekday-pills" class="grid grid-cols-5 gap-1.5"></div>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto px-4 py-5 pb-24 sm:pb-6 flex-1 space-y-5">
-
-    <!-- KPI Summary Row -->
-    <section class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="kpiRow">
-      <!-- Populated by JS -->
+      <!-- Bloques del día seleccionado -->
+      <div id="weekly-day-blocks" class="flex flex-col gap-2"></div>
     </section>
 
-    <div id="mainGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- ==================== TAB 3: TODOS LOS REGISTROS ==================== -->
+    <section role="tabpanel" id="panel-bitacora" aria-labelledby="tab-bitacora" class="hidden flex-col gap-4">
 
-      <!-- Left Column: Quick Capture Form -->
-      <section id="captureSection" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-blue-50 text-[#1e3a5f] flex items-center justify-center">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            </span>
-            <div>
-              <h2 class="text-sm sm:text-base font-bold text-slate-900">Nuevo registro rápido</h2>
-              <p class="text-xs text-slate-500">Grupo destino: <strong id="formGroupLabel" class="text-[#1e3a5f]">1° A</strong></p>
+      <!-- Tarjeta de estado Google Sheets -->
+      <article class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2.5">
+        <header class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="sheetsCardIcon" class="material-symbols-outlined text-[22px] text-warning">table_view</span>
+            <div class="flex flex-col">
+              <h2 id="sheetsCardTitle" class="font-title text-[15px] font-semibold text-light-on-surface">Google Sheets</h2>
+              <p class="font-mono text-[12px] text-light-on-surface-variant">Bitácora Docente Artes 2026-2027</p>
             </div>
           </div>
-          <button id="btnClearForm" type="button" class="text-xs text-slate-500 hover:text-slate-700 font-medium">Limpiar</button>
-        </div>
-
-        <!-- Quick fill for normal / incident-free class -->
-        <button id="btnQuickNoIssues" type="button" class="w-full mb-4 py-2 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold flex items-center justify-center gap-2 transition">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600"></i>
-          Sesión normal sin incidencias (llenar rápido)
-        </button>
-
-        <form id="recordForm" class="space-y-4">
-          <!-- Group, Date & Time -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div class="col-span-2 sm:col-span-1">
-              <label for="inputGroup" class="block text-xs font-semibold text-slate-700 mb-1">Grupo</label>
-              <select id="inputGroup" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"></select>
-            </div>
-            <div>
-              <label for="inputDate" class="block text-xs font-semibold text-slate-700 mb-1">Fecha</label>
-              <input id="inputDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
-            </div>
-            <div>
-              <label for="inputTime" class="block text-xs font-semibold text-slate-700 mb-1">Hora</label>
-              <input id="inputTime" type="time" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
-            </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btnBitacoraSync" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-[12px] font-semibold hover:bg-light-surface-container transition">
+              <span class="material-symbols-outlined text-[16px] text-success">sync</span>
+              <span>Sincronizar</span>
+            </button>
           </div>
+        </header>
+        <p id="sheets-summary-text" class="text-[13px] text-light-on-surface-variant">
+          Ordenados cronológicamente (más reciente primero).
+        </p>
+      </article>
 
-          <!-- Student + Todo el grupo toggle -->
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label for="inputStudent" class="block text-xs font-semibold text-slate-700">Alumno</label>
-              <button id="btnWholeGroup" type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-[#1e3a5f] border border-slate-200 transition">
-                <i data-lucide="users" class="w-3 h-3"></i>
-                Todo el grupo
-              </button>
-            </div>
-            <input id="inputStudent" type="text" placeholder="Nombre del alumno o pulsa 'Todo el grupo'" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
-          </div>
+      <!-- KPIs Compactos -->
+      <div id="kpiRow" class="grid grid-cols-4 gap-2"></div>
 
-          <!-- Tipo de Registro (Visual Color Pills) -->
-          <div>
-            <span class="block text-xs font-semibold text-slate-700 mb-1.5">Tipo de Registro</span>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="tipoButtons">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- Situación / Tema (PDA) -->
-          <div>
-            <label for="inputSituation" class="block text-xs font-semibold text-slate-700 mb-1">Situación / Tema (PDA)</label>
-            <div class="flex flex-wrap gap-1.5 mb-2" id="situationChips">
-              <!-- Populated by JS -->
-            </div>
-            <input id="inputSituation" type="text" placeholder="Elige una opción arriba o escribe el PDA / tema..." required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
-          </div>
-
-          <!-- Descripción breve -->
-          <div>
-            <label for="inputDesc" class="block text-xs font-semibold text-slate-700 mb-1">Descripción breve</label>
-            <textarea id="inputDesc" rows="2" placeholder="¿Qué ocurrió en clase o qué acuerdo se tomó?" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] resize-none"></textarea>
-          </div>
-
-          <!-- Acción / Acuerdo -->
-          <div>
-            <label for="inputAction" class="block text-xs font-semibold text-slate-700 mb-1">Acción / Acuerdo</label>
-            <select id="inputAction" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
-              <!-- Populated by JS -->
-            </select>
-          </div>
-
-          <!-- Estatus -->
-          <div>
-            <span class="block text-xs font-semibold text-slate-700 mb-1.5">Estatus</span>
-            <div class="grid grid-cols-3 gap-2" id="statusButtons">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <button id="btnSubmit" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#1e3a5f] hover:bg-[#162d4a] text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition">
-            <i data-lucide="save" class="w-4 h-4"></i>
-            Guardar registro
-          </button>
-        </form>
-      </section>
-
-      <!-- Right Column (or Full Width in Todos view): History & Filters -->
-      <section id="recordsSection" class="lg:col-span-7 space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="clipboard-list" class="w-4 h-4 text-[#1e3a5f]"></i>
-                <span id="listHeadingPrefix">Registros de</span> <span id="listTitleGroup" class="text-[#1e3a5f]">1° A</span>
-              </h2>
-              <button id="btnGoCaptureFromAll" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-xs font-semibold transition">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                Nuevo
-              </button>
-            </div>
-            <div class="relative flex-1 sm:max-w-xs">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="searchInput" type="text" placeholder="Buscar alumno, grupo, tema o nota..." class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
-            </div>
-          </div>
-
-          <!-- Filters -->
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="filterGroup" class="hidden rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
-              <option value="ALL">Todos los grupos</option>
-            </select>
-            <select id="filterTipo" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
-              <option value="ALL">Todos los tipos</option>
-            </select>
-            <div class="flex items-center gap-1 flex-wrap" id="filterStatusPills">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Records List -->
-        <div id="recordsList" class="space-y-3">
-          <!-- Populated by JS -->
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <!-- Mobile Bottom Navigation Bar (iPhone-friendly) -->
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg" style="padding-bottom: env(safe-area-inset-bottom);">
-    <div class="grid grid-cols-2">
-      <button id="btnMobileCapture" type="button" class="flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold text-[#1e3a5f] border-t-2 border-[#1e3a5f] transition">
-        <i data-lucide="plus-circle" class="w-5 h-5"></i>
-        <span>Capturar</span>
-      </button>
-      <button id="btnMobileAll" type="button" class="flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-semibold text-slate-500 border-t-2 border-transparent transition">
+      <!-- Buscador + Filtros -->
+      <div class="flex flex-col gap-2.5">
         <div class="relative">
-          <i data-lucide="list" class="w-5 h-5"></i>
-          <span id="mobileAllBadge" class="absolute -top-1.5 -right-3 px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-[#1e3a5f] text-white">0</span>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+          <input id="searchInput" type="text" placeholder="Buscar alumno, grupo, tema o nota..." class="w-full pl-9 pr-3 py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20" />
         </div>
+
+        <div id="bitacora-type-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-filter-type="all" class="shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-[12px] font-semibold">Todas</button>
+          <button type="button" data-filter-type="good" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-[12px] font-semibold">Positivas / Trabajo</button>
+          <button type="button" data-filter-type="bad" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-[12px] font-semibold">Incidencias</button>
+          <button type="button" data-filter-type="pending" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-[12px] font-semibold">Pendientes</button>
+        </div>
+
+        <div id="bitacora-group-filters" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Listado completo de registros (ordenado por fecha y hora descendente) -->
+      <div id="full-incidents-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+    </section>
+
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (iPhone) -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-t border-light-outline-variant" style="padding-bottom: env(safe-area-inset-bottom);">
+    <div class="grid grid-cols-4 items-center">
+      <button id="nav-hoy" type="button" onclick="switchTab('hoy')" class="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold text-light-primary">
+        <span class="material-symbols-outlined text-[21px]">today</span>
+        <span>Mi Día</span>
+      </button>
+      <button id="nav-semana" type="button" onclick="switchTab('semana')" class="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[21px]">calendar_view_week</span>
+        <span>Semana</span>
+      </button>
+      <button id="nav-bitacora" type="button" onclick="switchTab('bitacora')" class="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[21px]">list_alt</span>
         <span>Todos</span>
+      </button>
+      <button id="nav-new" type="button" onclick="openLogModal(getDefaultGroup())" class="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold text-light-primary">
+        <span class="material-symbols-outlined text-[21px]">add_circle</span>
+        <span>Anotar</span>
       </button>
     </div>
   </nav>
 
-  <!-- Sync / Google Apps Script Modal -->
-  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
-      <div class="px-5 py-4 bg-[#1e3a5f] text-white flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <i data-lucide="cloud" class="w-5 h-5 text-emerald-300"></i>
-          <h3 class="font-bold text-base">Sincronizar Mac y iPhone con Google Sheets</h3>
+  <!-- ==================== BOTTOM SHEET: REGISTRO RÁPIDO ==================== -->
+  <div id="log-modal-backdrop" class="hidden fixed inset-0 z-40 bg-light-on-surface/40 items-end sm:items-center justify-center" onclick="if(event.target===this) closeLogModal()">
+    <div id="log-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-group-title" class="w-full max-w-lg rounded-t-xl sm:rounded-xl bg-light-surface-container-lowest border-t sm:border border-light-outline-variant p-4 pb-6 flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
+      <header class="flex items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span id="modal-time-subtitle" class="font-mono text-[12px] text-light-on-surface-variant tabular-nums">Artes Visuales · 2026–2027</span>
+          <h2 id="modal-group-title" class="font-headline text-[22px] leading-[28px] font-semibold text-light-on-surface">Bitácora · Grupo 1° A</h2>
         </div>
-        <button id="btnCloseSyncModal" type="button" class="p-1 rounded-lg hover:bg-white/15 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button type="button" onclick="closeLogModal()" aria-label="Cerrar panel" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+
+      <!-- Botón rápido 1 clic: Sesión sin incidencias -->
+      <button id="btnModalNoIssues" type="button" class="w-full py-2.5 px-3 rounded-md bg-success-container text-on-success-container border border-success font-label text-[13px] font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 transition">
+        <span class="material-symbols-outlined text-[18px]">check_circle</span>
+        <span>Sesión normal sin incidencias (llenar rápido)</span>
+      </button>
+
+      <form id="recordForm" class="flex flex-col gap-3.5">
+        <!-- Grupo, Fecha y Hora -->
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="inputGroup" class="block font-label text-[12px] font-semibold text-light-on-surface-variant mb-1">Grupo</label>
+            <select id="inputGroup" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-2.5 py-2 text-[14px] text-light-on-surface focus:border-light-primary focus:outline-none"></select>
+          </div>
+          <div>
+            <label for="inputDate" class="block font-label text-[12px] font-semibold text-light-on-surface-variant mb-1">Fecha</label>
+            <input id="inputDate" type="date" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-2 py-2 text-[13px] font-mono text-light-on-surface focus:border-light-primary focus:outline-none" />
+          </div>
+          <div>
+            <label for="inputTime" class="block font-label text-[12px] font-semibold text-light-on-surface-variant mb-1">Hora</label>
+            <input id="inputTime" type="time" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-2 py-2 text-[13px] font-mono text-light-on-surface focus:border-light-primary focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Tipo de Registro -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-[12px] font-semibold text-light-on-surface-variant">Tipo de registro</span>
+          <div id="tipoButtons" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+
+        <!-- Situaciones preestablecidas (Buenas y Malas) -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[17px] text-success">thumb_up</span>
+            <span class="font-label text-[12px] font-semibold text-on-success-container">Trabajo y situaciones positivas</span>
+          </div>
+          <div id="good-presets-container" class="flex flex-wrap gap-1.5"></div>
+
+          <div class="flex items-center gap-1.5 mt-1">
+            <span class="material-symbols-outlined text-[17px] text-light-error">report</span>
+            <span class="font-label text-[12px] font-semibold text-light-on-error-container">Incidencias / seguimiento</span>
+          </div>
+          <div id="bad-presets-container" class="flex flex-wrap gap-1.5"></div>
+
+          <input id="inputSituation" type="text" required placeholder="O escribe el tema / PDA / situación..." class="mt-1 w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none" />
+        </div>
+
+        <!-- Alumno / Todo el grupo -->
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <label for="inputStudent" class="font-label text-[12px] font-semibold text-light-on-surface-variant">Alumno o equipo</label>
+            <button id="btnWholeGroup" type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-[11px] font-semibold">
+              <span class="material-symbols-outlined text-[14px]">groups</span>
+              Todo el grupo
+            </button>
+          </div>
+          <input id="inputStudent" type="text" required placeholder="Nombre del alumno o pulsa 'Todo el grupo'" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none" />
+        </div>
+
+        <!-- Observación breve -->
+        <div class="flex flex-col gap-1">
+          <label for="inputDesc" class="font-label text-[12px] font-semibold text-light-on-surface-variant">Observación breve (opcional)</label>
+          <textarea id="inputDesc" rows="2" placeholder="Ej. Ejercicio de neuroplasticidad y lámina de color; grupo enfocado..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none resize-none"></textarea>
+        </div>
+
+        <!-- Acción y Estatus -->
+        <div class="flex flex-col gap-2">
+          <div>
+            <label for="inputAction" class="block font-label text-[12px] font-semibold text-light-on-surface-variant mb-1">Acción / Acuerdo</label>
+            <select id="inputAction" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:outline-none"></select>
+          </div>
+          <div>
+            <span class="block font-label text-[12px] font-semibold text-light-on-surface-variant mb-1">Estatus</span>
+            <div id="statusButtons" class="grid grid-cols-3 gap-1.5"></div>
+          </div>
+        </div>
+
+        <button id="btnSubmit" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-[14px] font-semibold hover:bg-light-primary-container active:scale-[0.98] transition">
+          <span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+          <span>Guardar y sincronizar con Sheets</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONECTAR GOOGLE SHEETS ==================== -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-light-on-surface/50 p-4" onclick="if(event.target===this) closeSyncModal()">
+    <div class="bg-light-surface-container-lowest rounded-xl max-w-xl w-full max-h-[90vh] flex flex-col border border-light-outline-variant overflow-hidden">
+      <div class="px-4 py-3.5 bg-light-primary text-light-on-primary flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+          <h3 class="font-headline font-semibold text-[18px]">Sincronizar con Google Sheets</h3>
+        </div>
+        <button id="btnCloseSyncModal" type="button" class="p-1 rounded-full hover:bg-white/15 transition">
+          <span class="material-symbols-outlined text-[20px]">close</span>
         </button>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
-        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 space-y-1.5">
-          <p class="font-bold">Pasos para conectar con tu hoja «Bitácora Docente Artes 2026-2027»:</p>
-          <ol class="list-decimal list-inside space-y-1">
-            <li>Abre tu hoja <a href="https://docs.google.com/spreadsheets/d/1GOzhF-KWVq_yf4d3lPxvrpgYsnanxUMvf_pIDQN3usg/edit" target="_blank" rel="noopener noreferrer" class="underline font-bold hover:text-blue-700">Bitácora Docente Artes 2026-2027</a> en Google Sheets y ve a <strong>Extensiones → Apps Script</strong>.</li>
-            <li>Borra el código que aparece, pega el script de abajo y guarda (Cmd + S).</li>
-            <li>Haz clic en <strong>Implementar → Nueva implementación → Aplicación web</strong> (Ejecutar como: <em>Yo</em> · Quién tiene acceso: <em>Cualquier usuario</em>).</li>
-            <li>Copia la URL de la aplicación web y pégala aquí abajo.</li>
-          </ol>
+      <div class="p-4 overflow-y-auto space-y-4 text-[13px] text-light-on-surface">
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-3 text-[12px] space-y-1">
+          <p class="font-semibold text-light-primary">Hoja conectada: «Bitácora Docente Artes 2026-2027»</p>
+          <p class="text-light-on-surface-variant">
+            Si aún no tienes la URL de Apps Script, abre tu hoja
+            <a href="https://docs.google.com/spreadsheets/d/1GOzhF-KWVq_yf4d3lPxvrpgYsnanxUMvf_pIDQN3usg/edit" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-light-primary">Bitácora Docente Artes 2026-2027</a>
+            → <strong>Extensiones → Apps Script</strong> → pega el código de abajo → <strong>Implementar → Aplicación web</strong> (Ejecutar como: Yo · Acceso: Cualquier usuario).
+          </p>
         </div>
 
         <div>
-          <label for="inputScriptUrl" class="block text-xs font-bold text-slate-800 mb-1">URL de tu Aplicación Web (Google Apps Script)</label>
+          <label for="inputScriptUrl" class="block font-label text-[12px] font-semibold text-light-on-surface-variant mb-1">URL de tu Aplicación Web (Apps Script)</label>
           <div class="flex gap-2">
-            <input id="inputScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
-            <button id="btnSaveScriptUrl" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0">
-              Conectar
-            </button>
+            <input id="inputScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-[12px] font-mono focus:border-light-primary focus:outline-none" />
+            <button id="btnSaveScriptUrl" type="button" class="px-4 py-2 rounded-md bg-success text-on-success font-label text-[12px] font-semibold shrink-0">Conectar</button>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
-            <p class="text-[11px] text-slate-500">La URL se guarda localmente en este dispositivo.</p>
-            <div class="flex items-center gap-3">
-              <button id="btnCopyShareLink" type="button" class="hidden inline-flex items-center gap-1 text-[11px] text-[#1e3a5f] hover:underline font-semibold">
-                <i data-lucide="share-2" class="w-3 h-3"></i>
-                Copiar enlace para iPhone / Mac
-              </button>
-              <button id="btnDisconnectUrl" type="button" class="text-[11px] text-rose-600 hover:underline font-medium hidden">Desconectar</button>
-            </div>
+            <button id="btnCopyShareLink" type="button" class="hidden inline-flex items-center gap-1 text-[12px] text-light-primary hover:underline font-semibold">
+              <span class="material-symbols-outlined text-[15px]">share</span>
+              Copiar enlace para iPhone / Mac
+            </button>
+            <button id="btnDisconnectUrl" type="button" class="hidden text-[12px] text-light-error hover:underline font-semibold">Desconectar</button>
           </div>
         </div>
 
         <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-xs font-bold text-slate-800">Código para pegar en Apps Script (Code.gs)</span>
-            <button id="btnCopyCode" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-label text-[12px] font-semibold text-light-on-surface-variant">Código Apps Script (Code.gs)</span>
+            <button id="btnCopyCode" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-light-surface-container text-light-on-surface text-[12px] font-semibold">
+              <span class="material-symbols-outlined text-[15px]">content_copy</span>
               Copiar código
             </button>
           </div>
-          <pre id="appsScriptCode" class="bg-slate-900 text-slate-100 rounded-xl p-3 text-[11px] leading-relaxed overflow-x-auto max-h-52 font-mono"></pre>
+          <pre id="appsScriptCode" class="bg-[#1A1B23] text-[#F0F0FB] rounded-md p-3 text-[11px] leading-relaxed overflow-x-auto max-h-44 font-mono"></pre>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Delete Confirmation Modal -->
-  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
-      <div class="flex items-center gap-3 text-rose-600">
-        <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center shrink-0">
-          <i data-lucide="trash-2" class="w-5 h-5"></i>
-        </div>
+  <!-- ==================== MODAL: ELIMINAR ==================== -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-light-on-surface/50 p-4" onclick="if(event.target===this) closeDeleteModal()">
+    <div class="bg-light-surface-container-lowest rounded-xl max-w-sm w-full p-4 border border-light-outline-variant space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-full bg-light-error-container text-light-on-error-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">delete</span>
+        </span>
         <div>
-          <h3 class="font-bold text-slate-900 text-sm">¿Eliminar este registro?</h3>
-          <p class="text-xs text-slate-500">Se eliminará de la vista local y de Google Sheets si está conectado.</p>
+          <h3 class="font-title font-semibold text-[15px] text-light-on-surface">¿Eliminar este registro?</h3>
+          <p class="text-[12px] text-light-on-surface-variant">Se eliminará de la app y de Google Sheets si está conectado.</p>
         </div>
       </div>
       <div class="flex justify-end gap-2">
-        <button id="btnCancelDelete" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancelar</button>
-        <button id="btnConfirmDelete" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Eliminar</button>
+        <button id="btnCancelDelete" type="button" class="px-3.5 py-2 rounded-md border border-light-outline-variant text-[12px] font-semibold text-light-on-surface">Cancelar</button>
+        <button id="btnConfirmDelete" type="button" class="px-3.5 py-2 rounded-md bg-light-error text-light-on-error text-[12px] font-semibold">Eliminar</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-    <span id="toastText"></span>
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 items-center gap-2 px-4 py-2.5 rounded-full bg-[#1A1B23] text-[#F0F0FB] text-[12px] font-semibold shadow-lg whitespace-nowrap max-w-[92vw]">
+    <span class="material-symbols-outlined text-[16px] text-[#4ADE80]">check_circle</span>
+    <span id="toastText" class="truncate"></span>
   </div>
 
   <script>
     const GROUPS = ['1° A', '1° B', '1° C', '1° D', '1° E', '1° F', '2° A', '2° B', '2° C', '2° D'];
 
+    // Horario escolar real (Lunes a Viernes)
+    const SCHEDULE = {
+      1: {
+        key: 'Lun', label: 'Lun', fullLabel: 'Lunes',
+        blocks: [
+          { start: '07:00', end: '07:50', time: '7:00 – 7:50 a.m.', group: '2° A', type: 'class' },
+          { start: '07:50', end: '08:40', time: '7:50 – 8:40 a.m.', group: '2° D', type: 'class' },
+          { start: '08:40', end: '09:30', time: '8:40 – 9:30 a.m.', group: '1° F', type: 'class' },
+          { start: '09:30', end: '10:20', time: '9:30 – 10:20 a.m.', group: '1° B', type: 'class' },
+          { start: '10:20', end: '10:40', time: '10:20 – 10:40 a.m.', group: 'Receso', type: 'break' },
+          { start: '10:40', end: '11:30', time: '10:40 – 11:30 a.m.', group: '2° B', type: 'class' },
+          { start: '11:30', end: '12:20', time: '11:30 – 12:20 p.m.', group: '1° D', type: 'class' },
+          { start: '12:20', end: '13:10', time: '12:20 – 1:10 p.m.', group: '1° C', type: 'class' }
+        ]
+      },
+      2: {
+        key: 'Mar', label: 'Mar', fullLabel: 'Martes',
+        blocks: [
+          { start: '07:00', end: '07:50', time: '7:00 – 7:50 a.m.', group: '1° A', type: 'class' },
+          { start: '07:50', end: '08:40', time: '7:50 – 8:40 a.m.', group: '2° C', type: 'class' },
+          { start: '08:40', end: '09:30', time: '8:40 – 9:30 a.m.', group: '1° B', type: 'class' },
+          { start: '09:30', end: '10:20', time: '9:30 – 10:20 a.m.', group: '1° C', type: 'class' },
+          { start: '10:20', end: '10:40', time: '10:20 – 10:40 a.m.', group: 'Receso', type: 'break' },
+          { start: '10:40', end: '11:30', time: '10:40 – 11:30 a.m.', group: '1° E', type: 'class' },
+          { start: '11:30', end: '12:20', time: '11:30 – 12:20 p.m.', group: '2° D', type: 'class' },
+          { start: '12:20', end: '13:10', time: '12:20 – 1:10 p.m.', group: '1° D', type: 'class' }
+        ]
+      },
+      3: {
+        key: 'Mie', label: 'Mié', fullLabel: 'Miércoles',
+        blocks: [
+          { start: '07:00', end: '07:50', time: '7:00 – 7:50 a.m.', group: '1° B', type: 'class' },
+          { start: '07:50', end: '08:40', time: '7:50 – 8:40 a.m.', group: '2° A', type: 'class' },
+          { start: '08:40', end: '09:30', time: '8:40 – 9:30 a.m.', group: '1° C', type: 'class' },
+          { start: '09:30', end: '10:20', time: '9:30 – 10:20 a.m.', group: '1° F', type: 'class' },
+          { start: '10:20', end: '10:40', time: '10:20 – 10:40 a.m.', group: 'Guardia', type: 'duty' },
+          { start: '10:40', end: '11:30', time: '10:40 – 11:30 a.m.', group: '2° B', type: 'class' },
+          { start: '11:30', end: '12:20', time: '11:30 – 12:20 p.m.', group: '1° E', type: 'class' },
+          { start: '12:20', end: '13:10', time: '12:20 – 1:10 p.m.', group: '1° A', type: 'class' }
+        ]
+      },
+      4: {
+        key: 'Jue', label: 'Jue', fullLabel: 'Jueves',
+        blocks: [
+          { start: '07:00', end: '07:50', time: '7:00 – 7:50 a.m.', group: '1° D', type: 'class' },
+          { start: '07:50', end: '08:40', time: '7:50 – 8:40 a.m.', group: '2° D', type: 'class' },
+          { start: '08:40', end: '09:30', time: '8:40 – 9:30 a.m.', group: 'Libre', type: 'free' },
+          { start: '09:30', end: '10:20', time: '9:30 – 10:20 a.m.', group: '2° C', type: 'class' }
+        ]
+      },
+      5: {
+        key: 'Vie', label: 'Vie', fullLabel: 'Viernes',
+        blocks: [
+          { start: '07:00', end: '07:50', time: '7:00 – 7:50 a.m.', group: '2° B', type: 'class' },
+          { start: '07:50', end: '08:40', time: '7:50 – 8:40 a.m.', group: 'Libre', type: 'free' },
+          { start: '08:40', end: '09:30', time: '8:40 – 9:30 a.m.', group: '2° A', type: 'class' },
+          { start: '09:30', end: '10:20', time: '9:30 – 10:20 a.m.', group: '1° A', type: 'class' },
+          { start: '10:20', end: '10:40', time: '10:20 – 10:40 a.m.', group: 'Guardia', type: 'duty' },
+          { start: '10:40', end: '11:30', time: '10:40 – 11:30 a.m.', group: '1° E', type: 'class' },
+          { start: '11:30', end: '12:20', time: '11:30 – 12:20 p.m.', group: '1° F', type: 'class' },
+          { start: '12:20', end: '13:10', time: '12:20 – 1:10 p.m.', group: '2° C', type: 'class' }
+        ]
+      }
+    };
+
     const CATALOGS = {
       tipos: [
-        { label: 'Sesión sin incidencias', defaultStatus: 'Resuelto', bg: 'bg-teal-50', text: 'text-teal-800', border: 'border-teal-200', activeBg: 'bg-teal-600 text-white border-teal-600', badge: 'bg-teal-50 text-teal-800 border-teal-200' },
-        { label: 'Avance de clase', defaultStatus: 'Resuelto', bg: 'bg-slate-100', text: 'text-slate-800', border: 'border-slate-300', activeBg: 'bg-slate-800 text-white border-slate-800', badge: 'bg-slate-100 text-slate-800 border-slate-300' },
-        { label: 'Reconocimiento', defaultStatus: 'Resuelto', bg: 'bg-emerald-50', text: 'text-emerald-800', border: 'border-emerald-200', activeBg: 'bg-emerald-600 text-white border-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-        { label: 'Incidencia académica', defaultStatus: 'Pendiente', bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-200', activeBg: 'bg-amber-500 text-white border-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
-        { label: 'Incidencia conductual', defaultStatus: 'Pendiente', bg: 'bg-rose-50', text: 'text-rose-800', border: 'border-rose-200', activeBg: 'bg-rose-600 text-white border-rose-600', badge: 'bg-rose-50 text-rose-800 border-rose-200' },
-        { label: 'Acuerdo con tutor', defaultStatus: 'Pendiente', bg: 'bg-blue-50', text: 'text-blue-800', border: 'border-blue-200', activeBg: 'bg-blue-600 text-white border-blue-600', badge: 'bg-blue-50 text-blue-800 border-blue-200' }
+        { label: 'Sesión sin incidencias', kind: 'good', defaultStatus: 'Resuelto', badge: 'bg-success-container text-on-success-container border-success' },
+        { label: 'Avance de clase', kind: 'good', defaultStatus: 'Resuelto', badge: 'bg-light-secondary-container text-light-on-secondary-container border-light-secondary' },
+        { label: 'Reconocimiento', kind: 'good', defaultStatus: 'Resuelto', badge: 'bg-success-container text-on-success-container border-success' },
+        { label: 'Incidencia académica', kind: 'bad', defaultStatus: 'Pendiente', badge: 'bg-warning-container text-on-warning-container border-warning' },
+        { label: 'Incidencia conductual', kind: 'bad', defaultStatus: 'Pendiente', badge: 'bg-light-error-container text-light-on-error-container border-light-error' },
+        { label: 'Acuerdo con tutor', kind: 'bad', defaultStatus: 'Pendiente', badge: 'bg-light-surface-container text-light-on-surface border-light-outline' }
       ],
-      situaciones: [
-        { label: 'Trabajo regular / Sin incidencias', positive: true },
-        { label: 'Actividad de neuroplasticidad / Gimnasia cerebral', positive: true },
-        { label: 'Práctica creativa / Proyecto artístico en curso', positive: true },
-        { label: 'Trabajo colaborativo / Buen clima de aula', positive: true },
-        { label: 'Entrega destacada / Participación', positive: true },
-        { label: 'Falta de material de Artes', positive: false },
-        { label: 'No trabajó en sesión', positive: false },
-        { label: 'Conducta disruptiva / Indisciplina', positive: false },
-        { label: 'Inasistencia sin justificar', positive: false }
+      goodSituaciones: [
+        'Trabajo regular / Sin incidencias',
+        'Actividad de neuroplasticidad / Gimnasia cerebral',
+        'Práctica creativa / Proyecto artístico en curso',
+        'Trabajo colaborativo / Buen clima de aula',
+        'Entrega destacada / Participación',
+        'Apoyo a compañeros'
+      ],
+      badSituaciones: [
+        'Falta de material de Artes',
+        'No trabajó en sesión',
+        'Conducta disruptiva / Indisciplina',
+        'Distracción con celular',
+        'Inasistencia sin justificar'
       ],
       acciones: [
         'Sin acción requerida / Continuar planeación',
@@ -365,9 +583,9 @@
         'Citatorio / Acuerdo con tutor'
       ],
       estatus: [
-        { label: 'Pendiente', active: 'bg-rose-600 text-white border-rose-600', badge: 'bg-rose-50 text-rose-800 border-rose-200' },
-        { label: 'En seguimiento', active: 'bg-amber-500 text-white border-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
-        { label: 'Resuelto', active: 'bg-emerald-600 text-white border-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
+        { label: 'Pendiente', active: 'bg-light-error text-light-on-error border-light-error', badge: 'bg-light-error-container text-light-on-error-container border-light-error' },
+        { label: 'En seguimiento', active: 'bg-warning text-on-warning border-warning', badge: 'bg-warning-container text-on-warning-container border-warning' },
+        { label: 'Resuelto', active: 'bg-success text-on-success border-success', badge: 'bg-success-container text-on-success-container border-success' }
       ]
     };
 
@@ -438,6 +656,7 @@ function doPost(e) {
     .setMimeType(ContentService.MimeType.JSON);
 }`;
 
+    // Mismas claves de localStorage para conservar tu conexión de Google Sheets existente
     const STORAGE_KEY = 'bitacora_artes_2026_2027_records_v1';
     const URL_KEY = 'bitacora_artes_2026_2027_script_url_v1';
 
@@ -449,28 +668,23 @@ function doPost(e) {
 
     const nowTimeHM = () => {
       const d = new Date();
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mm = String(d.getMinutes()).padStart(2, '0');
-      return `${hh}:${mm}`;
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    };
+
+    const toMinutes = (hm) => {
+      const [h, m] = hm.split(':').map(Number);
+      return h * 60 + m;
     };
 
     function parseRecordTimestamp(r) {
       const raw = String(r.fecha || '').trim().replace(/^'/, '');
-      // Match YYYY-MM-DD[ HH:mm[:ss]]
       let m = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
       if (m) {
-        return new Date(
-          Number(m[1]), Number(m[2]) - 1, Number(m[3]),
-          Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)
-        ).getTime();
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)).getTime();
       }
-      // Match DD/MM/YYYY[ HH:mm[:ss]]
       m = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
       if (m) {
-        return new Date(
-          Number(m[3]), Number(m[2]) - 1, Number(m[1]),
-          Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)
-        ).getTime();
+        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)).getTime();
       }
       return Number(r.createdAt || 0);
     }
@@ -495,63 +709,29 @@ function doPost(e) {
       });
     }
 
-    const SAMPLE_RECORDS = [
-      {
-        id: 'demo-1',
-        group: '1° A',
-        fecha: todayISO(),
-        alumno: 'Todo el grupo',
-        tipo: 'Avance de clase',
-        situacion: 'Teoría del color: círculo cromático (PDA)',
-        descripcion: 'Se trabajó mezcla de primarios y secundarios con témpera.',
-        accion: 'Llamada de atención verbal',
-        estatus: 'Resuelto'
-      },
-      {
-        id: 'demo-2',
-        group: '1° A',
-        fecha: todayISO(),
-        alumno: 'Mateo Hernández López',
-        tipo: 'Incidencia académica',
-        situacion: 'Falta de material de Artes',
-        descripcion: 'No trajo pinceles ni acuarelas por segunda ocasión.',
-        accion: 'Recado en libreta / Agenda',
-        estatus: 'Pendiente'
-      },
-      {
-        id: 'demo-3',
-        group: '1° F',
-        fecha: todayISO(),
-        alumno: 'Sofía Ramírez Cruz',
-        tipo: 'Reconocimiento',
-        situacion: 'Entrega destacada / Participación',
-        descripcion: 'Lámina de composición con excelente limpieza y contraste.',
-        accion: 'Recado en libreta / Agenda',
-        estatus: 'Resuelto'
-      },
-      {
-        id: 'demo-4',
-        group: '2° B',
-        fecha: todayISO(),
-        alumno: 'Diego Morales Vega',
-        tipo: 'Incidencia conductual',
-        situacion: 'Conducta disruptiva / Indisciplina',
-        descripcion: 'Interrumpió la explicación del proyecto mural.',
-        accion: 'Citatorio / Acuerdo con tutor',
-        estatus: 'En seguimiento'
-      }
-    ];
+    function isPositiveRecord(r) {
+      const meta = CATALOGS.tipos.find(t => t.label === r.tipo);
+      if (meta) return meta.kind === 'good';
+      return !String(r.tipo || '').toLowerCase().includes('incidencia');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     let state = {
-      view: 'capture', // 'capture' | 'all'
-      activeGroup: '1° A',
-      filterGroup: 'ALL',
+      activeTab: 'hoy', // 'hoy' | 'semana' | 'bitacora'
+      activeWeekday: Math.min(Math.max(new Date().getDay(), 1), 5),
       records: [],
       scriptUrl: '',
-      selectedTipo: 'Avance de clase',
+      selectedTipo: 'Sesión sin incidencias',
       selectedStatus: 'Resuelto',
-      filterTipo: 'ALL',
-      filterStatus: 'ALL',
+      filterType: 'all', // 'all' | 'good' | 'bad' | 'pending'
+      filterGroup: 'Todos',
       searchQuery: '',
       pendingDeleteId: null
     };
@@ -561,22 +741,15 @@ function doPost(e) {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) state.records = parsed;
-        } else {
-          state.records = SAMPLE_RECORDS;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+          if (Array.isArray(parsed)) state.records = sortRecordsDesc(parsed);
         }
         const url = localStorage.getItem(URL_KEY);
         if (url) state.scriptUrl = url;
-      } catch (e) {
-        state.records = SAMPLE_RECORDS;
-      }
+      } catch (e) {}
     }
 
     function saveRecords() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records)); } catch (e) {}
     }
 
     function showToast(msg) {
@@ -591,294 +764,287 @@ function doPost(e) {
       }, 2800);
     }
 
-    function setView(nextView) {
-      state.view = nextView === 'all' ? 'all' : 'capture';
-      try {
-        const hash = state.view === 'all' ? '#todos' : '';
-        window.history.replaceState({}, document.title, window.location.pathname + hash);
-      } catch (e) {}
-      renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    // ==================== SCHEDULE ENGINE ====================
+    function getLiveScheduleContext() {
+      const now = new Date();
+      const dow = now.getDay(); // 0=Dom..6=Sab
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const isSchoolDay = dow >= 1 && dow <= 5;
+      const dayKey = isSchoolDay ? dow : 1;
+      const daySchedule = SCHEDULE[dayKey];
+      const classBlocks = daySchedule.blocks.filter(b => b.type === 'class');
 
-    function renderViewState() {
-      const isAll = state.view === 'all';
-      const groupBar = document.getElementById('groupBar');
-      const captureSection = document.getElementById('captureSection');
-      const recordsSection = document.getElementById('recordsSection');
-      const filterGroup = document.getElementById('filterGroup');
-      const btnGoCapture = document.getElementById('btnGoCaptureFromAll');
-      const btnViewCapture = document.getElementById('btnViewCapture');
-      const btnViewAll = document.getElementById('btnViewAll');
-      const btnMobileCapture = document.getElementById('btnMobileCapture');
-      const btnMobileAll = document.getElementById('btnMobileAll');
-      const allCountBadge = document.getElementById('allCountBadge');
-      const mobileAllBadge = document.getElementById('mobileAllBadge');
+      let currentBlock = null;
+      let nextBlocks = [];
 
-      allCountBadge.textContent = state.records.length;
-      mobileAllBadge.textContent = state.records.length;
-
-      if (isAll) {
-        groupBar.classList.add('hidden');
-        captureSection.classList.add('hidden');
-        recordsSection.classList.remove('lg:col-span-7');
-        recordsSection.classList.add('lg:col-span-12');
-        filterGroup.classList.remove('hidden');
-        btnGoCapture.classList.remove('hidden');
-        btnGoCapture.classList.add('inline-flex');
-
-        btnViewCapture.className = 'view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition text-slate-200 hover:bg-white/10';
-        btnViewAll.className = 'view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#1e3a5f] shadow-sm';
-        allCountBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1e3a5f]/15 text-[#1e3a5f]';
-
-        btnMobileCapture.className = 'flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-semibold text-slate-500 border-t-2 border-transparent transition';
-        btnMobileAll.className = 'flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold text-[#1e3a5f] border-t-2 border-[#1e3a5f] transition';
-      } else {
-        groupBar.classList.remove('hidden');
-        captureSection.classList.remove('hidden');
-        recordsSection.classList.remove('lg:col-span-12');
-        recordsSection.classList.add('lg:col-span-7');
-        filterGroup.classList.add('hidden');
-        btnGoCapture.classList.add('hidden');
-        btnGoCapture.classList.remove('inline-flex');
-
-        btnViewCapture.className = 'view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition bg-white text-[#1e3a5f] shadow-sm';
-        btnViewAll.className = 'view-tab inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition text-slate-200 hover:bg-white/10';
-        allCountBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white';
-
-        btnMobileCapture.className = 'flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold text-[#1e3a5f] border-t-2 border-[#1e3a5f] transition';
-        btnMobileAll.className = 'flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-semibold text-slate-500 border-t-2 border-transparent transition';
-      }
-    }
-
-    function renderGroupTabs() {
-      const container = document.getElementById('groupTabs');
-      container.innerHTML = GROUPS.map(g => {
-        const active = state.activeGroup === g;
-        const count = state.records.filter(r => r.group === g && r.estatus === 'Pendiente').length;
-        return `
-          <button type="button" data-group="${g}" class="group-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${active ? 'bg-white text-[#1e3a5f] shadow-sm' : 'text-slate-200 hover:bg-white/10'}">
-            <span>${g}</span>
-            ${count > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${active ? 'bg-rose-100 text-rose-700' : 'bg-rose-500 text-white'}">${count}</span>` : ''}
-          </button>
-        `;
-      }).join('');
-
-      container.querySelectorAll('.group-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.activeGroup = btn.dataset.group;
-          document.getElementById('inputGroup').value = state.activeGroup;
-          renderAll();
-        });
-      });
-    }
-
-    function renderKPIs() {
-      const list = state.view === 'all'
-        ? (state.filterGroup === 'ALL' ? state.records : state.records.filter(r => r.group === state.filterGroup))
-        : state.records.filter(r => r.group === state.activeGroup);
-      const total = list.length;
-      const pendientes = list.filter(r => r.estatus === 'Pendiente').length;
-      const seguimiento = list.filter(r => r.estatus === 'En seguimiento').length;
-      const resueltos = list.filter(r => r.estatus === 'Resuelto').length;
-      const reconocimientos = list.filter(r => r.tipo === 'Reconocimiento').length;
-
-      const cards = [
-        { label: 'Total registros', val: total, color: 'text-slate-900', bg: 'bg-white' },
-        { label: 'Pendientes', val: pendientes, color: 'text-rose-700', bg: 'bg-rose-50/70 border-rose-200' },
-        { label: 'En seguimiento', val: seguimiento, color: 'text-amber-700', bg: 'bg-amber-50/70 border-amber-200' },
-        { label: 'Resueltos', val: resueltos, color: 'text-emerald-700', bg: 'bg-emerald-50/70 border-emerald-200' },
-        { label: 'Reconocimientos', val: reconocimientos, color: 'text-blue-700', bg: 'bg-blue-50/70 border-blue-200' }
-      ];
-
-      document.getElementById('kpiRow').innerHTML = cards.map(c => `
-        <div class="${c.bg} rounded-2xl border border-slate-200 p-3.5 shadow-sm">
-          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">${c.label}</p>
-          <p class="text-2xl font-extrabold ${c.color} mt-0.5">${c.val}</p>
-        </div>
-      `).join('');
-    }
-
-    function renderFormControls() {
-      const groupSelect = document.getElementById('inputGroup');
-      if (groupSelect.options.length === 0) {
-        groupSelect.innerHTML = GROUPS.map(g => `<option value="${g}">${g}</option>`).join('');
-      }
-      if (state.activeGroup !== 'Todos') {
-        groupSelect.value = state.activeGroup;
-      }
-      document.getElementById('formGroupLabel').textContent = groupSelect.value;
-
-      const tipoContainer = document.getElementById('tipoButtons');
-      tipoContainer.innerHTML = CATALOGS.tipos.map(t => {
-        const active = state.selectedTipo === t.label;
-        return `
-          <button type="button" data-tipo="${t.label}" class="tipo-btn text-left px-3 py-2 rounded-xl border text-xs font-semibold transition ${active ? t.activeBg : `${t.bg} ${t.text} ${t.border} hover:opacity-90`}">
-            ${t.label}
-          </button>
-        `;
-      }).join('');
-      tipoContainer.querySelectorAll('.tipo-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.selectedTipo = btn.dataset.tipo;
-          const meta = CATALOGS.tipos.find(t => t.label === state.selectedTipo);
-          if (meta && meta.defaultStatus) {
-            state.selectedStatus = meta.defaultStatus;
+      if (isSchoolDay) {
+        for (const b of daySchedule.blocks) {
+          const s = toMinutes(b.start);
+          const e = toMinutes(b.end);
+          if (b.type === 'class' && nowMin >= s && nowMin < e) {
+            currentBlock = { ...b, dayLabel: daySchedule.label, progress: Math.round(((nowMin - s) / (e - s)) * 100), remaining: e - nowMin };
+          } else if (b.type === 'class' && s > nowMin) {
+            nextBlocks.push({ ...b, dayLabel: 'Hoy ' + daySchedule.label });
           }
-          if (state.selectedTipo === 'Sesión sin incidencias') {
-            document.getElementById('inputAction').value = 'Sin acción requerida / Continuar planeación';
+        }
+      }
+
+      // Completar próximas clases con el siguiente día escolar si ya terminaron hoy
+      if (nextBlocks.length < 3) {
+        const nextDow = isSchoolDay ? (dow === 5 ? 1 : dow + 1) : 1;
+        const nextDay = SCHEDULE[nextDow];
+        for (const b of nextDay.blocks) {
+          if (b.type === 'class' && nextBlocks.length < 3) {
+            nextBlocks.push({ ...b, dayLabel: nextDay.label });
           }
-          renderFormControls();
-        });
-      });
-
-      const statusContainer = document.getElementById('statusButtons');
-      statusContainer.innerHTML = CATALOGS.estatus.map(s => {
-        const active = state.selectedStatus === s.label;
-        return `
-          <button type="button" data-status="${s.label}" class="status-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition ${active ? s.active : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
-            ${s.label}
-          </button>
-        `;
-      }).join('');
-      statusContainer.querySelectorAll('.status-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.selectedStatus = btn.dataset.status;
-          renderFormControls();
-        });
-      });
-    }
-
-    function renderStaticCatalogs() {
-      const sitChips = document.getElementById('situationChips');
-      sitChips.innerHTML = CATALOGS.situaciones.map(s => {
-        const style = s.positive
-          ? 'bg-teal-50 hover:bg-teal-100 text-teal-800 border-teal-200'
-          : 'bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-900 border-slate-200';
-        return `
-          <button type="button" class="sit-chip px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${style}" data-val="${s.label}">
-            ${s.label}
-          </button>
-        `;
-      }).join('');
-      sitChips.querySelectorAll('.sit-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('inputSituation').value = btn.dataset.val;
-        });
-      });
-
-      const actionSelect = document.getElementById('inputAction');
-      actionSelect.innerHTML = CATALOGS.acciones.map(a => `<option value="${a}">${a}</option>`).join('');
-
-      const filterGroup = document.getElementById('filterGroup');
-      filterGroup.innerHTML = `<option value="ALL">Todos los grupos</option>` +
-        GROUPS.map(g => `<option value="${g}">${g}</option>`).join('');
-
-      const filterTipo = document.getElementById('filterTipo');
-      filterTipo.innerHTML = `<option value="ALL">Todos los tipos</option>` +
-        CATALOGS.tipos.map(t => `<option value="${t.label}">${t.label}</option>`).join('');
-    }
-
-    function renderFilterStatusPills() {
-      const container = document.getElementById('filterStatusPills');
-      const options = ['ALL', ...CATALOGS.estatus.map(s => s.label)];
-      container.innerHTML = options.map(opt => {
-        const active = state.filterStatus === opt;
-        const label = opt === 'ALL' ? 'Todos' : opt;
-        return `
-          <button type="button" data-fstatus="${opt}" class="fstatus-pill px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${active ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
-            ${label}
-          </button>
-        `;
-      }).join('');
-      container.querySelectorAll('.fstatus-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.filterStatus = btn.dataset.fstatus;
-          renderFilterStatusPills();
-          renderRecordsList();
-        });
-      });
-    }
-
-    function renderRecordsList() {
-      const prefixEl = document.getElementById('listHeadingPrefix');
-      const titleEl = document.getElementById('listTitleGroup');
-      if (state.view === 'all') {
-        prefixEl.textContent = state.filterGroup === 'ALL' ? 'Todos los registros' : 'Registros de';
-        titleEl.textContent = state.filterGroup === 'ALL' ? '' : state.filterGroup;
-      } else {
-        prefixEl.textContent = 'Registros de';
-        titleEl.textContent = state.activeGroup;
+        }
       }
 
-      const q = state.searchQuery.trim().toLowerCase();
+      return {
+        isSchoolDay,
+        dayKey,
+        daySchedule,
+        currentBlock,
+        heroBlock: currentBlock || nextBlocks[0] || classBlocks[0],
+        nextBlocks: currentBlock ? nextBlocks.slice(0, 3) : nextBlocks.slice(1, 4)
+      };
+    }
 
-      const filtered = sortRecordsDesc(state.records.filter(r => {
-        if (state.view === 'all') {
-          if (state.filterGroup !== 'ALL' && r.group !== state.filterGroup) return false;
-        } else {
-          if (r.group !== state.activeGroup) return false;
-        }
-        if (state.filterTipo !== 'ALL' && r.tipo !== state.filterTipo) return false;
-        if (state.filterStatus !== 'ALL' && r.estatus !== state.filterStatus) return false;
-        if (q) {
-          const hay = `${r.alumno} ${r.situacion} ${r.descripcion} ${r.accion} ${r.group} ${r.fecha}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      }));
+    function getDefaultGroup() {
+      const ctx = getLiveScheduleContext();
+      return (ctx.heroBlock && ctx.heroBlock.group) || '1° A';
+    }
 
-      const container = document.getElementById('recordsList');
-      container.className = state.view === 'all'
-        ? 'grid grid-cols-1 md:grid-cols-2 gap-3'
-        : 'space-y-3';
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="${state.view === 'all' ? 'md:col-span-2 ' : ''}bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
-            <p class="text-sm font-semibold text-slate-700">Sin registros con estos filtros</p>
-            <p class="text-xs text-slate-500 mt-1">Cambia los filtros o pulsa <strong>Capturar</strong> para agregar un registro nuevo.</p>
-          </div>
-        `;
-        return;
-      }
+    function updateLiveClock() {
+      const now = new Date();
+      const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      let h = now.getHours();
+      const ampm = h >= 12 ? 'p.m.' : 'a.m.';
+      h = h % 12 || 12;
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('live-clock-label').textContent = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} · ${h}:${mm} ${ampm}`;
+    }
 
-      container.innerHTML = filtered.map(r => {
-        const tipoMeta = CATALOGS.tipos.find(t => t.label === r.tipo) || CATALOGS.tipos[0];
-        const statusMeta = CATALOGS.estatus.find(s => s.label === r.estatus) || CATALOGS.estatus[0];
-        return `
-          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-[#1e3a5f] text-white text-[11px] font-bold">${r.group}</span>
-                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${tipoMeta.badge}">${r.tipo}</span>
-                <span class="inline-flex items-center gap-1 text-xs text-slate-500 font-medium">
-                  <i data-lucide="clock" class="w-3 h-3 text-slate-400"></i>
-                  ${escapeHtml(formatFechaHora(r.fecha))}
-                </span>
+    function getGroupCounts(group) {
+      const list = state.records.filter(r => r.group === group);
+      const good = list.filter(isPositiveRecord).length;
+      const bad = list.length - good;
+      const pending = list.filter(r => r.estatus === 'Pendiente').length;
+      return { total: list.length, good, bad, pending };
+    }
+
+    // ==================== RENDER: MI DÍA ====================
+    function renderTodayTab() {
+      const ctx = getLiveScheduleContext();
+      const hero = ctx.heroBlock;
+      const isNow = Boolean(ctx.currentBlock);
+      const counts = getGroupCounts(hero.group);
+
+      document.getElementById('hero-status-text').textContent = isNow ? 'En curso' : `Próxima · ${hero.dayLabel}`;
+      document.getElementById('hero-status-pill').className = isNow
+        ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container'
+        : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant';
+      document.getElementById('hero-slot-time').textContent = hero.time;
+      document.getElementById('hero-group-title').textContent = `Grupo ${hero.group}`;
+      document.getElementById('btnHeroLogText').textContent = `Registrar en ${hero.group}`;
+      document.getElementById('btnHeroLog').onclick = () => openLogModal(hero.group, hero.time);
+      document.getElementById('btnHeroQuickOk').onclick = () => quickSaveNoIssues(hero.group);
+
+      document.getElementById('hero-progress-bar').style.width = isNow ? `${Math.max(8, hero.progress)}%` : '0%';
+      document.getElementById('hero-subtitle').textContent = isNow
+        ? `Restan ${hero.remaining} min · Trabajo en clase, neuroplasticidad e incidencias en 1 toque.`
+        : `Fuera de horario de clase · Siguiente sesión programada con ${hero.group}.`;
+
+      document.getElementById('current-group-badges').innerHTML = `
+        <span class="inline-flex items-center px-2 py-1 rounded-full bg-success-container text-on-success-container font-label text-[12px] font-semibold tabular-nums">+${counts.good}</span>
+        ${counts.bad > 0 ? `<span class="inline-flex items-center px-2 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-[12px] font-semibold tabular-nums">-${counts.bad}</span>` : ''}
+      `;
+
+      // Próximas clases
+      const upEl = document.getElementById('upcoming-classes');
+      const [firstNext, ...restNext] = ctx.nextBlocks;
+      let upHtml = '';
+      if (firstNext) {
+        upHtml += `
+          <button type="button" onclick="openLogModal('${firstNext.group}', '${firstNext.time}')" class="w-full rounded-md bg-light-surface-container-low border border-light-primary px-3.5 py-3 flex items-center justify-between gap-2 hover:bg-light-surface-container text-left transition">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] font-semibold">Siguiente</span>
+              <div class="flex flex-col">
+                <span class="font-title text-[15px] font-semibold text-light-on-surface">Grupo ${firstNext.group}</span>
+                <span class="text-[12px] text-light-on-surface-variant">${firstNext.dayLabel}</span>
               </div>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="font-mono text-[12px] font-medium text-light-primary tabular-nums">${firstNext.time.replace(' a.m.', '').replace(' p.m.', '')}</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary">chevron_right</span>
+            </div>
+          </button>
+        `;
+      }
+      if (restNext.length > 0) {
+        upHtml += `<div class="grid grid-cols-2 gap-2">` + restNext.map(b => `
+          <button type="button" onclick="openLogModal('${b.group}', '${b.time}')" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3 text-left flex flex-col gap-0.5 hover:bg-light-surface-container-low transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-title text-[15px] font-semibold text-light-on-surface">Grupo ${b.group}</span>
+              <span class="font-label text-[11px] font-semibold text-light-on-surface-variant">${b.dayLabel}</span>
+            </div>
+            <span class="font-mono text-[11px] text-light-on-surface-variant tabular-nums">${b.time}</span>
+          </button>
+        `).join('') + `</div>`;
+      }
+      upEl.innerHTML = upHtml;
+
+      // Carrusel horizontal de grupos del día
+      document.getElementById('today-carousel-title').textContent = ctx.isSchoolDay
+        ? `Tus grupos de hoy (${ctx.daySchedule.fullLabel})`
+        : 'Tus grupos del Lunes';
+      const carousel = document.getElementById('today-carousel');
+      carousel.innerHTML = ctx.daySchedule.blocks.map(b => {
+        const isActionable = b.type === 'class';
+        const isCurrent = ctx.currentBlock && ctx.currentBlock.start === b.start;
+        const c = isActionable ? getGroupCounts(b.group) : null;
+        return `
+          <button type="button" ${isActionable ? `onclick="openLogModal('${b.group}', '${b.time}')"` : 'disabled'}
+            class="snap-start shrink-0 w-36 rounded-md p-3 text-left flex flex-col justify-between gap-2 border transition ${
+              isCurrent
+                ? 'bg-light-secondary-container text-light-on-secondary-container border-light-secondary'
+                : isActionable
+                  ? 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low'
+                  : 'bg-light-surface-container text-light-on-surface-variant border-light-outline-variant opacity-80'
+            }">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-title text-[15px] font-semibold">${b.group}</span>
+              ${isCurrent ? '<span class="font-label text-[11px] font-semibold">Ahora</span>' : ''}
+            </div>
+            <span class="font-mono text-[11px] tabular-nums opacity-80">${b.time.replace(' a.m.', '').replace(' p.m.', '')}</span>
+            ${isActionable ? `
+              <div class="flex items-center gap-1">
+                <span class="px-1.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-success-container text-on-success-container">+${c.good}</span>
+                ${c.bad > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-light-error-container text-light-on-error-container">-${c.bad}</span>` : ''}
+              </div>
+            ` : `<span class="font-label text-[11px] font-semibold">Sin grupo</span>`}
+          </button>
+        `;
+      }).join('');
+
+      // Cuadrícula rápida de los 10 grupos
+      document.getElementById('quick-groups-grid').innerHTML = GROUPS.map(g => {
+        const c = getGroupCounts(g);
+        return `
+          <button type="button" onclick="openLogModal('${g}')" class="py-2 px-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low text-center flex flex-col items-center gap-0.5 transition">
+            <span class="font-title text-[13px] font-semibold text-light-on-surface">${g}</span>
+            ${c.pending > 0 ? `<span class="font-mono text-[10px] font-semibold text-light-error">${c.pending} pend.</span>` : `<span class="font-mono text-[10px] text-light-on-surface-variant">${c.total}</span>`}
+          </button>
+        `;
+      }).join('');
+
+      // Últimos 3 registros
+      const recentEl = document.getElementById('recent-incidents-list');
+      const recent = sortRecordsDesc(state.records).slice(0, 3);
+      recentEl.innerHTML = recent.length
+        ? recent.map(renderRecordCard).join('')
+        : `<div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 text-center text-[13px] text-light-on-surface-variant">Aún no hay registros. Toca un grupo arriba para anotar tu primera clase.</div>`;
+      bindCardActions(recentEl);
+    }
+
+    // ==================== RENDER: SEMANA ====================
+    function renderWeekTab() {
+      const pills = document.getElementById('weekday-pills');
+      pills.innerHTML = [1, 2, 3, 4, 5].map(dayNum => {
+        const active = dayNum === state.activeWeekday;
+        return `
+          <button type="button" onclick="selectWeekday(${dayNum})" class="py-2 px-1 rounded-md font-label text-[13px] font-semibold border transition ${
+            active
+              ? 'bg-light-primary text-light-on-primary border-light-primary'
+              : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low'
+          }">${SCHEDULE[dayNum].label}</button>
+        `;
+      }).join('');
+
+      const ctx = getLiveScheduleContext();
+      const day = SCHEDULE[state.activeWeekday];
+      document.getElementById('weekly-day-blocks').innerHTML = day.blocks.map(b => {
+        if (b.type !== 'class') {
+          const icon = b.type === 'break' ? 'restaurant' : b.type === 'duty' ? 'shield_person' : 'event_available';
+          return `
+            <div class="rounded-md bg-light-surface-container border border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-warning">${icon}</span>
+                <span class="font-title text-[15px] font-semibold text-light-on-surface-variant">${b.group}</span>
+              </div>
+              <span class="font-mono text-[12px] text-light-on-surface-variant tabular-nums">${b.time}</span>
+            </div>
+          `;
+        }
+        const c = getGroupCounts(b.group);
+        const isCurrent = ctx.isSchoolDay && ctx.dayKey === state.activeWeekday && ctx.currentBlock && ctx.currentBlock.start === b.start;
+        return `
+          <button type="button" onclick="openLogModal('${b.group}', '${b.time}')" class="w-full rounded-md bg-light-surface-container-lowest border ${isCurrent ? 'border-light-primary' : 'border-light-outline-variant'} px-4 py-3 flex items-center justify-between gap-2 hover:bg-light-surface-container-low text-left transition">
+            <div class="flex flex-col gap-0.5">
               <div class="flex items-center gap-1.5">
-                <select data-id="${r.id}" class="row-status-select rounded-full border px-2.5 py-0.5 text-[11px] font-semibold cursor-pointer focus:outline-none ${statusMeta.badge}">
-                  ${CATALOGS.estatus.map(s => `<option value="${s.label}" ${s.label === r.estatus ? 'selected' : ''}>${s.label}</option>`).join('')}
-                </select>
-                <button type="button" data-del="${r.id}" class="btn-delete-rec p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Eliminar registro">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
+                <span class="font-title text-[15px] font-semibold text-light-on-surface">Grupo ${b.group}</span>
+                ${isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-[11px] font-semibold">En curso</span>' : ''}
               </div>
+              <span class="font-mono text-[12px] text-light-on-surface-variant tabular-nums">${b.time}</span>
             </div>
-
-            <div>
-              <p class="text-sm font-bold text-slate-900">${escapeHtml(r.alumno)}</p>
-              <p class="text-xs font-semibold text-[#1e3a5f] mt-0.5">${escapeHtml(r.situacion)}</p>
-              ${r.descripcion ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(r.descripcion)}</p>` : ''}
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-[11px] font-semibold tabular-nums">+${c.good}</span>
+              ${c.bad > 0 ? `<span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-[11px] font-semibold tabular-nums">-${c.bad}</span>` : ''}
+              <span class="material-symbols-outlined text-[20px] text-light-primary">add_circle</span>
             </div>
-
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-              <span><strong>Acción:</strong> ${escapeHtml(r.accion)}</span>
-            </div>
-          </article>
+          </button>
         `;
       }).join('');
+    }
 
+    function selectWeekday(dayNum) {
+      state.activeWeekday = dayNum;
+      renderWeekTab();
+    }
+
+    // ==================== RENDER: TODOS LOS REGISTROS ====================
+    function renderRecordCard(r) {
+      const isGood = isPositiveRecord(r);
+      const statusMeta = CATALOGS.estatus.find(s => s.label === r.estatus) || CATALOGS.estatus[0];
+      const tipoMeta = CATALOGS.tipos.find(t => t.label === r.tipo) || CATALOGS.tipos[0];
+      return `
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 ${isGood ? 'bg-success-container text-on-success-container' : 'bg-light-error-container text-light-on-error-container'}">
+                <span class="material-symbols-outlined text-[18px]">${isGood ? 'thumb_up' : 'report'}</span>
+              </span>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] font-semibold">${escapeHtml(r.group)}</span>
+                  <span class="px-2 py-0.5 rounded-full border font-label text-[11px] font-semibold ${tipoMeta.badge}">${escapeHtml(r.tipo || 'Registro')}</span>
+                </div>
+                <p class="font-title text-[14px] font-semibold text-light-on-surface mt-0.5">${escapeHtml(r.alumno)}</p>
+                <p class="text-[13px] font-medium text-light-primary">${escapeHtml(r.situacion)}</p>
+                ${r.descripcion ? `<p class="text-[12px] text-light-on-surface-variant leading-relaxed">${escapeHtml(r.descripcion)}</p>` : ''}
+              </div>
+            </div>
+            <button type="button" data-del="${escapeHtml(r.id)}" class="btn-delete-rec p-1 rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container/50 transition shrink-0" title="Eliminar">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-light-surface-container-high flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-[11px] text-light-on-surface-variant min-w-0">
+              <span class="material-symbols-outlined text-[14px]">schedule</span>
+              <span class="font-mono tabular-nums">${escapeHtml(formatFechaHora(r.fecha))}</span>
+              ${r.accion ? `<span class="truncate">· ${escapeHtml(r.accion)}</span>` : ''}
+            </div>
+            <select data-id="${escapeHtml(r.id)}" class="row-status-select rounded-full border px-2.5 py-0.5 font-label text-[11px] font-semibold cursor-pointer focus:outline-none ${statusMeta.badge}">
+              ${CATALOGS.estatus.map(s => `<option value="${s.label}" ${s.label === r.estatus ? 'selected' : ''}>${s.label}</option>`).join('')}
+            </select>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCardActions(container) {
       container.querySelectorAll('.row-status-select').forEach(sel => {
         sel.addEventListener('change', async () => {
           const rec = state.records.find(x => x.id === sel.dataset.id);
@@ -886,12 +1052,10 @@ function doPost(e) {
           const nextStatus = sel.value;
           rec.estatus = nextStatus;
           saveRecords();
-          renderKPIs();
-          renderGroupTabs();
-          renderRecordsList();
+          renderAll();
           if (state.scriptUrl) {
             if (!rec.rowNumber) {
-              showToast('Sincronizando fila con Sheets antes de actualizar...');
+              showToast('Sincronizando fila antes de actualizar...');
               await syncFromSheets(true);
               return;
             }
@@ -899,19 +1063,10 @@ function doPost(e) {
               const res = await fetch(state.scriptUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({
-                  action: 'updateStatus',
-                  group: rec.group,
-                  rowNumber: rec.rowNumber,
-                  estatus: nextStatus
-                })
+                body: JSON.stringify({ action: 'updateStatus', group: rec.group, rowNumber: rec.rowNumber, estatus: nextStatus })
               });
               const data = await res.json().catch(() => ({ ok: res.ok }));
-              if (data && data.ok) {
-                showToast('Estatus actualizado en Google Sheets');
-              } else {
-                showToast('No se pudo actualizar en Sheets (revisa conexión)');
-              }
+              showToast(data && data.ok ? 'Estatus actualizado en Google Sheets' : 'Actualizado localmente');
             } catch (err) {
               showToast('Actualizado localmente (revisa conexión)');
             }
@@ -924,42 +1079,280 @@ function doPost(e) {
       container.querySelectorAll('.btn-delete-rec').forEach(btn => {
         btn.addEventListener('click', () => {
           state.pendingDeleteId = btn.dataset.del;
-          const modal = document.getElementById('deleteModal');
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
+          const m = document.getElementById('deleteModal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        });
+      });
+    }
+
+    function renderBitacoraTab() {
+      const total = state.records.length;
+      const pendientes = state.records.filter(r => r.estatus === 'Pendiente').length;
+      const buenas = state.records.filter(isPositiveRecord).length;
+      const malas = total - buenas;
+
+      document.getElementById('sheets-summary-text').textContent = state.scriptUrl
+        ? `${total} registros sincronizados con Google Sheets · Ordenados del más reciente al más antiguo.`
+        : `${total} registros guardados localmente · Conecta Google Sheets para sincronizar Mac y iPhone.`;
+
+      document.getElementById('kpiRow').innerHTML = [
+        { label: 'Total', val: total, cls: 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant' },
+        { label: 'Positivas', val: buenas, cls: 'bg-success-container text-on-success-container border-success/30' },
+        { label: 'Incidencias', val: malas, cls: 'bg-light-error-container text-light-on-error-container border-light-error/30' },
+        { label: 'Pendientes', val: pendientes, cls: 'bg-warning-container text-on-warning-container border-warning/30' }
+      ].map(k => `
+        <div class="rounded-md border p-2.5 text-center ${k.cls}">
+          <p class="font-mono text-[18px] font-bold tabular-nums leading-tight">${k.val}</p>
+          <p class="font-label text-[11px] font-semibold opacity-90">${k.label}</p>
+        </div>
+      `).join('');
+
+      // Filtros de grupo
+      const gContainer = document.getElementById('bitacora-group-filters');
+      gContainer.innerHTML = ['Todos', ...GROUPS].map(g => {
+        const active = g === state.filterGroup;
+        return `
+          <button type="button" onclick="setFilterGroup('${g}')" class="shrink-0 px-3 py-1 rounded-full font-label text-[12px] font-semibold border transition ${
+            active
+              ? 'bg-light-secondary-container text-light-on-secondary-container border-light-secondary'
+              : 'bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant'
+          }">${g}</button>
+        `;
+      }).join('');
+
+      // Filtrado + orden cronológico
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = sortRecordsDesc(state.records.filter(r => {
+        if (state.filterGroup !== 'Todos' && r.group !== state.filterGroup) return false;
+        if (state.filterType === 'good' && !isPositiveRecord(r)) return false;
+        if (state.filterType === 'bad' && isPositiveRecord(r)) return false;
+        if (state.filterType === 'pending' && r.estatus !== 'Pendiente') return false;
+        if (q) {
+          const hay = `${r.alumno} ${r.situacion} ${r.descripcion} ${r.accion} ${r.group} ${r.fecha}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }));
+
+      const listEl = document.getElementById('full-incidents-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="md:col-span-2 rounded-md bg-light-surface-container-low border border-light-outline-variant p-6 text-center">
+            <p class="font-title text-[14px] font-semibold text-light-on-surface">No hay registros con este filtro</p>
+            <p class="text-[12px] text-light-on-surface-variant mt-1">Cambia los filtros o toca un grupo para registrar una clase.</p>
+          </div>
+        `;
+        return;
+      }
+      listEl.innerHTML = filtered.map(renderRecordCard).join('');
+      bindCardActions(listEl);
+    }
+
+    function setFilterGroup(g) {
+      state.filterGroup = g;
+      renderBitacoraTab();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      try {
+        const hash = tabName === 'bitacora' ? '#todos' : tabName === 'semana' ? '#semana' : '';
+        window.history.replaceState({}, document.title, window.location.pathname + hash);
+      } catch (e) {}
+
+      ['hoy', 'semana', 'bitacora'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const navBtn = document.getElementById('nav-' + t);
+        const active = t === tabName;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active) {
+          btn.classList.add('bg-light-surface-container-lowest', 'text-light-primary');
+          btn.classList.remove('text-light-on-surface-variant');
+          panel.classList.remove('hidden');
+          panel.classList.add('flex');
+          if (navBtn) { navBtn.classList.add('text-light-primary'); navBtn.classList.remove('text-light-on-surface-variant'); }
+        } else {
+          btn.classList.remove('bg-light-surface-container-lowest', 'text-light-primary');
+          btn.classList.add('text-light-on-surface-variant');
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+          if (navBtn) { navBtn.classList.remove('text-light-primary'); navBtn.classList.add('text-light-on-surface-variant'); }
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== MODAL REGISTRO RÁPIDO ====================
+    function renderModalControls() {
+      const tipoEl = document.getElementById('tipoButtons');
+      tipoEl.innerHTML = CATALOGS.tipos.map(t => {
+        const active = state.selectedTipo === t.label;
+        return `
+          <button type="button" data-tipo="${t.label}" class="tipo-btn text-left px-3 py-2 rounded-md border font-label text-[12px] font-semibold transition ${
+            active
+              ? 'bg-light-primary text-light-on-primary border-light-primary'
+              : 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant hover:bg-light-surface-container'
+          }">${t.label}</button>
+        `;
+      }).join('');
+      tipoEl.querySelectorAll('.tipo-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedTipo = btn.dataset.tipo;
+          const meta = CATALOGS.tipos.find(x => x.label === state.selectedTipo);
+          if (meta && meta.defaultStatus) state.selectedStatus = meta.defaultStatus;
+          if (state.selectedTipo === 'Sesión sin incidencias') {
+            document.getElementById('inputAction').value = 'Sin acción requerida / Continuar planeación';
+          }
+          renderModalControls();
         });
       });
 
-      lucide.createIcons();
+      const statusEl = document.getElementById('statusButtons');
+      statusEl.innerHTML = CATALOGS.estatus.map(s => {
+        const active = state.selectedStatus === s.label;
+        return `
+          <button type="button" data-status="${s.label}" class="status-btn px-2 py-2 rounded-md border font-label text-[12px] font-semibold transition ${
+            active ? s.active : 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant'
+          }">${s.label}</button>
+        `;
+      }).join('');
+      statusEl.querySelectorAll('.status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedStatus = btn.dataset.status;
+          renderModalControls();
+        });
+      });
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function renderModalStaticChips() {
+      document.getElementById('inputGroup').innerHTML = GROUPS.map(g => `<option value="${g}">${g}</option>`).join('');
+      document.getElementById('inputAction').innerHTML = CATALOGS.acciones.map(a => `<option value="${a}">${a}</option>`).join('');
+
+      const makeChip = (label, isGood) => `
+        <button type="button" data-val="${label}" data-good="${isGood ? '1' : '0'}" class="preset-chip px-3 py-1.5 rounded-full border font-label text-[12px] font-medium transition ${
+          isGood
+            ? 'bg-success-container/70 text-on-success-container border-success/40 hover:bg-success-container'
+            : 'bg-light-error-container/70 text-light-on-error-container border-light-error/40 hover:bg-light-error-container'
+        }">${label}</button>
+      `;
+      document.getElementById('good-presets-container').innerHTML = CATALOGS.goodSituaciones.map(s => makeChip(s, true)).join('');
+      document.getElementById('bad-presets-container').innerHTML = CATALOGS.badSituaciones.map(s => makeChip(s, false)).join('');
+
+      document.querySelectorAll('.preset-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('inputSituation').value = btn.dataset.val;
+          if (btn.dataset.good === '1') {
+            if (state.selectedTipo.startsWith('Incidencia')) state.selectedTipo = 'Avance de clase';
+            state.selectedStatus = 'Resuelto';
+          } else {
+            if (!state.selectedTipo.startsWith('Incidencia')) state.selectedTipo = 'Incidencia académica';
+            state.selectedStatus = 'Pendiente';
+          }
+          renderModalControls();
+        });
+      });
     }
 
-    function updateSyncBadge() {
-      const badge = document.getElementById('syncBadge');
+    function openLogModal(group, slotTime = '') {
+      document.getElementById('inputGroup').value = GROUPS.includes(group) ? group : '1° A';
+      document.getElementById('inputDate').value = todayISO();
+      document.getElementById('inputTime').value = nowTimeHM();
+      document.getElementById('modal-group-title').textContent = `Bitácora · Grupo ${document.getElementById('inputGroup').value}`;
+      document.getElementById('modal-time-subtitle').textContent = slotTime ? `Horario · ${slotTime}` : 'Artes Visuales · 2026–2027';
+      renderModalControls();
+      const backdrop = document.getElementById('log-modal-backdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeLogModal() {
+      const backdrop = document.getElementById('log-modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    async function persistNewRecord(newRecord) {
+      state.records.unshift(newRecord);
+      state.records = sortRecordsDesc(state.records);
+      saveRecords();
+      renderAll();
+
+      if (state.scriptUrl) {
+        try {
+          const payload = { ...newRecord, fecha: "'" + newRecord.fecha };
+          const res = await fetch(state.scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => null);
+          if (data && data.ok && data.rowNumber) {
+            newRecord.rowNumber = data.rowNumber;
+            newRecord.id = `${newRecord.group}_r${data.rowNumber}`;
+            saveRecords();
+            renderAll();
+            showToast(`Guardado en ${newRecord.group} y sincronizado con Sheets`);
+          } else {
+            showToast(`Guardado en ${newRecord.group}, verificando en Sheets...`);
+            setTimeout(() => syncFromSheets(true), 800);
+          }
+        } catch (err) {
+          showToast(`Guardado en ${newRecord.group} (pendiente de conexión)`);
+        }
+      } else {
+        showToast(`Registro guardado en ${newRecord.group}`);
+      }
+    }
+
+    async function quickSaveNoIssues(group) {
+      const newRecord = {
+        id: 'rec-' + Date.now(),
+        createdAt: Date.now(),
+        group,
+        fecha: `${todayISO()} ${nowTimeHM()}`,
+        alumno: 'Todo el grupo',
+        tipo: 'Sesión sin incidencias',
+        situacion: 'Trabajo regular / Sin incidencias',
+        descripcion: 'Sesión trabajada con normalidad y sin incidencias.',
+        accion: 'Sin acción requerida / Continuar planeación',
+        estatus: 'Resuelto'
+      };
+      await persistNewRecord(newRecord);
+    }
+
+    // ==================== SYNC WITH GOOGLE SHEETS ====================
+    function updateSyncUI() {
+      const btnOpen = document.getElementById('btnOpenSyncModal');
+      const icon = document.getElementById('syncIcon');
+      const label = document.getElementById('syncLabel');
       const btnSync = document.getElementById('btnSyncNow');
       const btnDisconnect = document.getElementById('btnDisconnectUrl');
-      const btnCopyShare = document.getElementById('btnCopyShareLink');
+      const btnShare = document.getElementById('btnCopyShareLink');
+      const cardIcon = document.getElementById('sheetsCardIcon');
+      const cardTitle = document.getElementById('sheetsCardTitle');
+
       if (state.scriptUrl) {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Conectado a Sheets';
+        btnOpen.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-success-container text-on-success-container border border-success transition active:scale-95';
+        icon.textContent = 'cloud_done';
+        label.textContent = 'Sheets al día';
         btnSync.classList.remove('hidden');
         btnSync.classList.add('inline-flex');
         btnDisconnect.classList.remove('hidden');
-        btnCopyShare.classList.remove('hidden');
+        btnShare.classList.remove('hidden');
+        cardIcon.className = 'material-symbols-outlined text-[22px] text-success';
+        cardTitle.textContent = 'Google Sheets conectado';
       } else {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30';
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-300"></span> Modo local';
+        btnOpen.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-warning transition active:scale-95';
+        icon.textContent = 'cloud_off';
+        label.textContent = 'Conectar Sheets';
         btnSync.classList.add('hidden');
         btnSync.classList.remove('inline-flex');
         btnDisconnect.classList.add('hidden');
-        btnCopyShare.classList.add('hidden');
+        btnShare.classList.add('hidden');
+        cardIcon.className = 'material-symbols-outlined text-[22px] text-warning';
+        cardTitle.textContent = 'Modo local (sin Sheets)';
       }
     }
 
@@ -977,46 +1370,42 @@ function doPost(e) {
           saveRecords();
           renderAll();
           if (!silent) showToast(`Sincronizado (${state.records.length} registros)`);
-        } else {
-          if (!silent) showToast('No se pudieron leer los registros');
+        } else if (!silent) {
+          showToast('No se pudieron leer los registros');
         }
       } catch (err) {
         if (!silent) showToast('Error al conectar con Google Sheets');
       }
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && state.scriptUrl && Date.now() - lastSyncAt > 4000) {
-        syncFromSheets(true);
-      }
-    });
-
-    function renderAll() {
-      renderViewState();
-      renderGroupTabs();
-      renderKPIs();
-      renderFormControls();
-      renderFilterStatusPills();
-      renderRecordsList();
-      updateSyncBadge();
-      lucide.createIcons();
+    function closeSyncModal() {
+      const m = document.getElementById('syncModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
-    // Event Bindings
-    document.getElementById('btnViewCapture').addEventListener('click', () => setView('capture'));
-    document.getElementById('btnViewAll').addEventListener('click', () => setView('all'));
-    document.getElementById('btnMobileCapture').addEventListener('click', () => setView('capture'));
-    document.getElementById('btnMobileAll').addEventListener('click', () => setView('all'));
-    document.getElementById('btnGoCaptureFromAll').addEventListener('click', () => setView('capture'));
+    function closeDeleteModal() {
+      state.pendingDeleteId = null;
+      const m = document.getElementById('deleteModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
 
-    document.getElementById('filterGroup').addEventListener('change', (e) => {
-      state.filterGroup = e.target.value;
-      renderKPIs();
-      renderRecordsList();
-    });
+    function renderAll() {
+      document.getElementById('allCountBadge').textContent = state.records.length;
+      updateSyncUI();
+      renderTodayTab();
+      renderWeekTab();
+      renderBitacoraTab();
+    }
+
+    // ==================== EVENT BINDINGS ====================
+    document.getElementById('tab-hoy').addEventListener('click', () => switchTab('hoy'));
+    document.getElementById('tab-semana').addEventListener('click', () => switchTab('semana'));
+    document.getElementById('tab-bitacora').addEventListener('click', () => switchTab('bitacora'));
 
     document.getElementById('inputGroup').addEventListener('change', (e) => {
-      document.getElementById('formGroupLabel').textContent = e.target.value;
+      document.getElementById('modal-group-title').textContent = `Bitácora · Grupo ${e.target.value}`;
     });
 
     document.getElementById('btnWholeGroup').addEventListener('click', () => {
@@ -1025,7 +1414,7 @@ function doPost(e) {
       inp.focus();
     });
 
-    document.getElementById('btnQuickNoIssues').addEventListener('click', () => {
+    document.getElementById('btnModalNoIssues').addEventListener('click', () => {
       document.getElementById('inputDate').value = todayISO();
       document.getElementById('inputTime').value = nowTimeHM();
       document.getElementById('inputStudent').value = 'Todo el grupo';
@@ -1033,18 +1422,8 @@ function doPost(e) {
       state.selectedStatus = 'Resuelto';
       document.getElementById('inputSituation').value = 'Trabajo regular / Sin incidencias';
       document.getElementById('inputAction').value = 'Sin acción requerida / Continuar planeación';
-      renderFormControls();
-      const desc = document.getElementById('inputDesc');
-      desc.focus();
-      showToast('Prellenado: Sesión sin incidencias (agrega una nota opcional o pulsa Guardar)');
-    });
-
-    document.getElementById('btnClearForm').addEventListener('click', () => {
-      document.getElementById('inputStudent').value = '';
-      document.getElementById('inputSituation').value = '';
-      document.getElementById('inputDesc').value = '';
-      document.getElementById('inputDate').value = todayISO();
-      document.getElementById('inputTime').value = nowTimeHM();
+      renderModalControls();
+      document.getElementById('inputDesc').focus();
     });
 
     document.getElementById('recordForm').addEventListener('submit', async (e) => {
@@ -1052,19 +1431,17 @@ function doPost(e) {
       const group = document.getElementById('inputGroup').value;
       const fechaSolo = document.getElementById('inputDate').value || todayISO();
       const hora = document.getElementById('inputTime').value || nowTimeHM();
-      const fecha = `${fechaSolo} ${hora}`;
       const alumno = document.getElementById('inputStudent').value.trim();
       const situacion = document.getElementById('inputSituation').value.trim();
       const descripcion = document.getElementById('inputDesc').value.trim();
       const accion = document.getElementById('inputAction').value;
-
       if (!alumno || !situacion) return;
 
       const newRecord = {
         id: 'rec-' + Date.now(),
         createdAt: Date.now(),
         group,
-        fecha,
+        fecha: `${fechaSolo} ${hora}`,
         alumno,
         tipo: state.selectedTipo,
         situacion,
@@ -1073,140 +1450,81 @@ function doPost(e) {
         estatus: state.selectedStatus
       };
 
-      state.records.unshift(newRecord);
-      state.records = sortRecordsDesc(state.records);
-      state.activeGroup = group;
-      saveRecords();
-
       document.getElementById('inputStudent').value = '';
       document.getElementById('inputSituation').value = '';
       document.getElementById('inputDesc').value = '';
-      document.getElementById('inputTime').value = nowTimeHM();
-      renderAll();
-
-      if (state.scriptUrl) {
-        try {
-          const payload = { ...newRecord, fecha: "'" + newRecord.fecha };
-          const res = await fetch(state.scriptUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json().catch(() => null);
-          if (data && data.ok && data.rowNumber) {
-            newRecord.rowNumber = data.rowNumber;
-            newRecord.id = `${group}_r${data.rowNumber}`;
-            saveRecords();
-            renderRecordsList();
-            showToast(`Guardado en ${group} y sincronizado con Sheets`);
-          } else {
-            showToast(`Guardado en ${group}, verificando en Sheets...`);
-            setTimeout(() => syncFromSheets(true), 800);
-          }
-        } catch (err) {
-          showToast(`Guardado en ${group} (pendiente de conexión)`);
-        }
-      } else {
-        showToast(`Registro guardado en ${group}`);
-      }
+      closeLogModal();
+      await persistNewRecord(newRecord);
     });
 
     document.getElementById('searchInput').addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
-      renderRecordsList();
+      renderBitacoraTab();
     });
 
-    document.getElementById('filterTipo').addEventListener('change', (e) => {
-      state.filterTipo = e.target.value;
-      renderRecordsList();
+    document.querySelectorAll('#bitacora-type-filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filterType = btn.dataset.filterType;
+        document.querySelectorAll('#bitacora-type-filters button').forEach(b => {
+          const active = b.dataset.filterType === state.filterType;
+          b.className = active
+            ? 'shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-[12px] font-semibold'
+            : 'shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-[12px] font-semibold';
+        });
+        renderBitacoraTab();
+      });
     });
 
-    // Modal handlers
     document.getElementById('btnOpenSyncModal').addEventListener('click', () => {
       document.getElementById('inputScriptUrl').value = state.scriptUrl || '';
-      const modal = document.getElementById('syncModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('syncModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     });
-
-    document.getElementById('btnCloseSyncModal').addEventListener('click', () => {
-      const modal = document.getElementById('syncModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    document.getElementById('btnCloseSyncModal').addEventListener('click', closeSyncModal);
+    document.getElementById('btnSyncNow').addEventListener('click', () => syncFromSheets(false));
+    document.getElementById('btnBitacoraSync').addEventListener('click', () => {
+      if (state.scriptUrl) syncFromSheets(false);
+      else document.getElementById('btnOpenSyncModal').click();
     });
 
     document.getElementById('btnSaveScriptUrl').addEventListener('click', () => {
       const url = document.getElementById('inputScriptUrl').value.trim();
       if (!url.startsWith('https://')) {
-        showToast('Ingresa una URL válida de Apps Script (https://...)');
+        showToast('Ingresa una URL válida (https://...)');
         return;
       }
       state.scriptUrl = url;
       try { localStorage.setItem(URL_KEY, url); } catch (e) {}
-      updateSyncBadge();
-      const modal = document.getElementById('syncModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      syncFromSheets();
+      updateSyncUI();
+      closeSyncModal();
+      syncFromSheets(false);
     });
 
     document.getElementById('btnDisconnectUrl').addEventListener('click', () => {
       state.scriptUrl = '';
       try { localStorage.removeItem(URL_KEY); } catch (e) {}
       document.getElementById('inputScriptUrl').value = '';
-      updateSyncBadge();
-      showToast('Desconectado de Google Sheets (modo local)');
-    });
-
-    document.getElementById('btnSyncNow').addEventListener('click', syncFromSheets);
-
-    document.getElementById('btnCopyCode').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(APPS_SCRIPT_CODE);
-        showToast('Código Apps Script copiado');
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = APPS_SCRIPT_CODE;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('Código Apps Script copiado');
-      }
-    });
-
-    document.getElementById('btnCancelDelete').addEventListener('click', () => {
-      state.pendingDeleteId = null;
-      const modal = document.getElementById('deleteModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      updateSyncUI();
+      showToast('Desconectado (modo local)');
     });
 
     document.getElementById('btnCopyShareLink').addEventListener('click', async () => {
       if (!state.scriptUrl) return;
-      const base = window.location.origin + window.location.pathname;
-      const shareUrl = `${base}?script=${encodeURIComponent(state.scriptUrl)}`;
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast('Enlace configurado copiado (ábrelo en tu iPhone o Mac)');
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = shareUrl;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('Enlace configurado copiado (ábrelo en tu iPhone o Mac)');
-      }
+      const shareUrl = `${window.location.origin}${window.location.pathname}?script=${encodeURIComponent(state.scriptUrl)}`;
+      try { await navigator.clipboard.writeText(shareUrl); } catch (e) {}
+      showToast('Enlace configurado copiado (ábrelo en iPhone o Mac)');
     });
 
+    document.getElementById('btnCopyCode').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(APPS_SCRIPT_CODE); } catch (e) {}
+      showToast('Código Apps Script copiado');
+    });
+
+    document.getElementById('btnCancelDelete').addEventListener('click', closeDeleteModal);
     document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
       const targetId = state.pendingDeleteId;
-      state.pendingDeleteId = null;
-      const modal = document.getElementById('deleteModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-
+      closeDeleteModal();
       if (!targetId) return;
       const rec = state.records.find(r => r.id === targetId);
       state.records = state.records.filter(r => r.id !== targetId);
@@ -1218,14 +1536,10 @@ function doPost(e) {
           await fetch(state.scriptUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'delete',
-              group: rec.group,
-              rowNumber: rec.rowNumber
-            })
+            body: JSON.stringify({ action: 'delete', group: rec.group, rowNumber: rec.rowNumber })
           });
           showToast('Registro eliminado en Google Sheets');
-          syncFromSheets();
+          syncFromSheets(true);
         } catch (err) {
           showToast('Eliminado localmente (revisa conexión)');
         }
@@ -1234,26 +1548,34 @@ function doPost(e) {
       }
     });
 
-    // Init
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.scriptUrl && Date.now() - lastSyncAt > 4000) {
+        syncFromSheets(true);
+      }
+    });
+
+    // ==================== INIT ====================
     loadStorage();
-    if (window.location.hash === '#todos') {
-      state.view = 'all';
-    }
     try {
       const params = new URLSearchParams(window.location.search);
       const scriptParam = params.get('script');
       if (scriptParam && scriptParam.startsWith('https://')) {
         state.scriptUrl = scriptParam;
         localStorage.setItem(URL_KEY, scriptParam);
-        window.history.replaceState({}, document.title, window.location.pathname);
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
       }
     } catch (e) {}
-    document.getElementById('inputDate').value = todayISO();
-    document.getElementById('inputTime').value = nowTimeHM();
+
     document.getElementById('appsScriptCode').textContent = APPS_SCRIPT_CODE;
-    renderStaticCatalogs();
+    renderModalStaticChips();
+    updateLiveClock();
+    setInterval(updateLiveClock, 30000);
     renderAll();
-    if (state.scriptUrl) syncFromSheets();
+
+    if (window.location.hash === '#todos') switchTab('bitacora');
+    else if (window.location.hash === '#semana') switchTab('semana');
+
+    if (state.scriptUrl) syncFromSheets(true);
   </script>
 </body>
 </html>

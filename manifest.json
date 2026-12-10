@@ -4,8 +4,8 @@
   "description": "Bitácora docente de Artes Visuales 2026-2027 sincronizada con Google Sheets.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#1e3a5f",
+  "background_color": "#FAF8FF",
+  "theme_color": "#0037B0",
   "orientation": "portrait-primary",
   "icons": [
     {
